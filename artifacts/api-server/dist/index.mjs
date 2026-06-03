@@ -286269,8 +286269,8 @@ async function signObjectURL({
 // src/routes/storage.ts
 var router12 = (0, import_express12.Router)();
 var objectStorageService = new ObjectStorageService();
-var MAX_IMAGE_BYTES = 5 * 1024 * 1024;
-var MAX_VIDEO_BYTES = 50 * 1024 * 1024;
+var MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+var MAX_VIDEO_BYTES = 100 * 1024 * 1024;
 var ALLOWED_IMAGE_TYPES = /* @__PURE__ */ new Set([
   "image/jpeg",
   "image/png",
