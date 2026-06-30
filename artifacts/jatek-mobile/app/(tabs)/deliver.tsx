@@ -48,6 +48,7 @@ import {
   getAuthToken,
 } from "@/lib/api";
 import { PickupCodeModal } from "@/components/PickupCodeModal";
+import { DriverMap } from "@/components/DriverMap";
 
 function haptic(type: "light" | "medium" | "success" | "warning" | "error" = "light") {
   if (Platform.OS === "web") return;
@@ -106,6 +107,7 @@ export default function DeliverScreen() {
   const [pickupModalEarning, setPickupModalEarning] = useState<number | null>(null);
   const [confirmingPickup, setConfirmingPickup] = useState(false);
   const [lastDeliveryEarning, setLastDeliveryEarning] = useState<number | null>(null);
+  const [myLocation, setMyLocation] = useState<{ lat: number; lng: number } | null>(null);
   const watchRef = useRef<Location.LocationSubscription | null>(null);
 
   const isOnline = !!myDriver?.isAvailable;
@@ -175,6 +177,7 @@ export default function DeliverScreen() {
           distanceInterval: 8,
         },
         (loc) => {
+          setMyLocation({ lat: loc.coords.latitude, lng: loc.coords.longitude });
           updateDriverLocation(myDriver.id, loc.coords.latitude, loc.coords.longitude).catch(() => {});
         }
       );
@@ -202,6 +205,7 @@ export default function DeliverScreen() {
         return;
       }
       const loc = await Location.getCurrentPositionAsync({});
+      setMyLocation({ lat: loc.coords.latitude, lng: loc.coords.longitude });
       await updateDriverLocation(myDriver.id, loc.coords.latitude, loc.coords.longitude);
     }
     await updateDriver.mutateAsync({
@@ -512,6 +516,17 @@ export default function DeliverScreen() {
                 <Text style={{ color: colors.mutedForeground, fontFamily: "Inter_500Medium", fontSize: 12 }}>
                   Réf · {(activeDelivery as any).reference}
                 </Text>
+              )}
+
+              {myLocation && (
+                <View style={{ marginTop: 10, marginBottom: 4 }}>
+                  <DriverMap
+                    driverLat={myLocation.lat}
+                    driverLng={myLocation.lng}
+                    height={150}
+                    driverColor="#16A34A"
+                  />
+                </View>
               )}
 
               <TouchableOpacity

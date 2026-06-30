@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "wouter";
 import { 
   useGetBackendDashboard, 
   useListBackendTodos, 
@@ -27,8 +28,14 @@ import {
   Receipt, 
   Percent,
   Plus,
-  Trash2
+  Trash2,
+  MapPin,
+  Wifi,
+  WifiOff,
+  ArrowRight
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { apiFetch } from "@/lib/api";
 import { 
   BarChart, 
   Bar, 
@@ -136,6 +143,96 @@ function TodosWidget() {
             ))
           )}
         </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+interface ActiveOrderSummary {
+  id: number;
+  status: string;
+  driverId: number | null;
+}
+
+function LiveOpsWidget() {
+  const [orders, setOrders] = useState<ActiveOrderSummary[] | null>(null);
+  const [connected, setConnected] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const fetchOrders = () => {
+      apiFetch<ActiveOrderSummary[]>("/api/orders/active")
+        .then((data) => { if (!cancelled) setOrders(data ?? []); })
+        .catch(() => { if (!cancelled) setOrders([]); });
+    };
+    fetchOrders();
+    const interval = setInterval(fetchOrders, 15_000);
+
+    const token = localStorage.getItem("jatek_backend_token");
+    const es = new EventSource(`/api/events?channels=admin_tracking${token ? `&token=${encodeURIComponent(token)}` : ""}`);
+    es.addEventListener("connected", () => setConnected(true));
+    es.addEventListener("order_status", fetchOrders);
+    es.onerror = () => setConnected(false);
+
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+      es.close();
+    };
+  }, []);
+
+  const inDelivery = (orders ?? []).filter((o) => ["picked_up", "en_route"].includes(o.status)).length;
+  const awaitingPickup = (orders ?? []).filter((o) => o.status === "ready").length;
+  const onlineDrivers = new Set((orders ?? []).filter((o) => o.driverId != null).map((o) => o.driverId)).size;
+
+  return (
+    <Card className="h-full">
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        <div>
+          <CardTitle className="text-base flex items-center gap-2">
+            <MapPin className="h-4 w-4 text-primary" />
+            Live Ops
+          </CardTitle>
+          <CardDescription>Suivi en temps réel des livraisons</CardDescription>
+        </div>
+        {connected ? (
+          <Badge variant="outline" className="gap-1 text-green-600 border-green-300">
+            <Wifi className="h-3 w-3" /> Live
+          </Badge>
+        ) : (
+          <Badge variant="outline" className="gap-1 text-muted-foreground">
+            <WifiOff className="h-3 w-3" /> ...
+          </Badge>
+        )}
+      </CardHeader>
+      <CardContent className="flex-1 flex flex-col gap-4">
+        {orders === null ? (
+          <div className="space-y-2">
+            <Skeleton className="h-10 w-full" />
+            <Skeleton className="h-10 w-full" />
+          </div>
+        ) : (
+          <div className="grid grid-cols-3 gap-2 text-center">
+            <div className="rounded-lg bg-muted/50 py-3">
+              <p className="text-xl font-bold">{inDelivery}</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">En livraison</p>
+            </div>
+            <div className="rounded-lg bg-muted/50 py-3">
+              <p className="text-xl font-bold">{awaitingPickup}</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">Prêtes</p>
+            </div>
+            <div className="rounded-lg bg-muted/50 py-3">
+              <p className="text-xl font-bold">{onlineDrivers}</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">Livreurs actifs</p>
+            </div>
+          </div>
+        )}
+        <Link href="/tracking">
+          <Button variant="outline" className="w-full justify-between mt-auto">
+            Voir la carte en direct
+            <ArrowRight className="h-4 w-4" />
+          </Button>
+        </Link>
       </CardContent>
     </Card>
   );
@@ -286,6 +383,7 @@ export default function Dashboard() {
         </Card>
         
         <div className="col-span-3 space-y-4 flex flex-col">
+          <LiveOpsWidget />
           <div className="flex-1">
             <TodosWidget />
           </div>

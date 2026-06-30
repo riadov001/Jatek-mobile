@@ -8,7 +8,7 @@
  * - Active orders with kitchen code pill and workflow buttons
  * - Daily revenue + pending-count stats
  */
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   View, Text, ScrollView, TouchableOpacity, RefreshControl,
   StyleSheet, Alert, ActivityIndicator, Platform,
@@ -28,7 +28,8 @@ import {
 import { useColors } from "@/hooks/useColors";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSSE } from "@/hooks/useSSE";
-import { apiBase, updateOrderStatus, getAuthToken } from "@/lib/api";
+import { apiBase, updateOrderStatus, getAuthToken, fetchDriverLocation } from "@/lib/api";
+import { DriverMap } from "@/components/DriverMap";
 
 function haptic(type: "light" | "medium" | "success" | "warning" | "error" = "light") {
   if (Platform.OS === "web") return;
@@ -58,6 +59,51 @@ const STATUS_COLOR: Record<string, string> = {
   delivered: "#0F172A",
   cancelled: "#64748B",
 };
+
+function DriverTrackingMap({ orderId, driverId }: { orderId: number; driverId: number }) {
+  const colors = useColors();
+  const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchDriverLocation(driverId).then((loc) => {
+      if (!cancelled && loc?.latitude != null && loc?.longitude != null) {
+        setPos({ lat: loc.latitude, lng: loc.longitude });
+      }
+    });
+    return () => { cancelled = true; };
+  }, [driverId]);
+
+  useSSE({
+    url: `${apiBase}/api/events?channels=order:${orderId}`,
+    enabled: true,
+    getToken: getAuthToken,
+    events: {
+      driver_location: (data: any) => {
+        if (data?.latitude != null && data?.longitude != null) {
+          setPos({ lat: data.latitude, lng: data.longitude });
+        }
+      },
+    },
+  });
+
+  if (!pos) {
+    return (
+      <View style={[styles.mapWaiting, { backgroundColor: colors.accent }]}>
+        <Ionicons name="locate-outline" size={14} color={colors.mutedForeground} />
+        <Text style={{ color: colors.mutedForeground, fontSize: 12, fontFamily: "Inter_500Medium" }}>
+          En attente du GPS du livreur…
+        </Text>
+      </View>
+    );
+  }
+
+  return (
+    <View style={{ marginTop: 10, marginBottom: 4 }}>
+      <DriverMap driverLat={pos.lat} driverLng={pos.lng} height={140} driverColor="#0284C7" />
+    </View>
+  );
+}
 
 function OrderRow({
   order,
@@ -109,6 +155,11 @@ function OrderRow({
               Code cuisine · <Text style={{ fontFamily: "Inter_700Bold", letterSpacing: 2 }}>{order.kitchenCode}</Text>
             </Text>
           </View>
+        )}
+
+        {/* Live driver map once a courier is assigned */}
+        {["ready", "picked_up"].includes(order.status) && order.driverId && (
+          <DriverTrackingMap orderId={order.id} driverId={order.driverId} />
         )}
 
         {/* Items + total */}
@@ -439,6 +490,10 @@ const styles = StyleSheet.create({
   kitchenCode: {
     flexDirection: "row", alignItems: "center", gap: 6,
     padding: 8, borderRadius: 10, borderWidth: 1, marginBottom: 8,
+  },
+  mapWaiting: {
+    flexDirection: "row", alignItems: "center", gap: 6,
+    padding: 10, borderRadius: 10, marginTop: 8, marginBottom: 4,
   },
   kitchenCodeText: { fontSize: 13, fontFamily: "Inter_500Medium" },
   orderFooter: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 10 },

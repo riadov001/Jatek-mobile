@@ -1,3 +1,4 @@
 - [SSE Auth Pattern](sse-auth-pattern.md) — EventSource uses `?token=` query param; auth middleware already supports it.
 - [DB Schema Changes](db-schema-pattern.md) — drizzle-kit push gets stuck on prompts; use direct SQL via pg client instead.
 - [Push Notifications Architecture](push-notifications.md) — Expo push token stored in users.expo_push_token; server uses expo-server-sdk.
+- [Live tracking scope](live-tracking-scope.md) — only drivers have lat/lng (no restaurant/dest coords); SSE channels have no per-channel ACL beyond requireAuth.

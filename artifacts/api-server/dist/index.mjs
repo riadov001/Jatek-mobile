@@ -285839,12 +285839,21 @@ router8.get("/drivers/:id/location", requireAuth, async (req, res) => {
     return;
   }
   if (req.userRole !== "admin" && driver.userId !== req.userId) {
-    const [activeOrder] = await db.select({ id: ordersTable.id }).from(ordersTable).where(and(
+    const [activeCustomerOrder] = await db.select({ id: ordersTable.id }).from(ordersTable).where(and(
       eq(ordersTable.driverId, params.data.id),
       eq(ordersTable.userId, req.userId),
       inArray(ordersTable.status, ["picked_up", "en_route"])
     )).limit(1);
-    if (!activeOrder) {
+    let hasAccess = !!activeCustomerOrder;
+    if (!hasAccess && (req.userRole === "restaurant_owner" || req.userRole === "manager" || req.userRole === "employee")) {
+      const [activeMerchantOrder] = await db.select({ id: ordersTable.id }).from(ordersTable).innerJoin(restaurantsTable, eq(restaurantsTable.id, ordersTable.restaurantId)).where(and(
+        eq(ordersTable.driverId, params.data.id),
+        eq(restaurantsTable.ownerId, req.userId),
+        inArray(ordersTable.status, ["ready", "picked_up", "en_route"])
+      )).limit(1);
+      hasAccess = !!activeMerchantOrder;
+    }
+    if (!hasAccess) {
       res.status(403).json({ error: "Forbidden" });
       return;
     }

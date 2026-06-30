@@ -151,6 +151,22 @@ export async function getDriverLocation(driverId: number): Promise<{ latitude: n
 }
 
 /**
+ * Live driver position snapshot for an in-flight delivery — used by the
+ * merchant app to show a "where's my driver" map for ready/picked_up orders.
+ * Hits the dedicated /location endpoint (not the driver profile) which is
+ * authorized for the assigned restaurant owner on active orders.
+ */
+export async function fetchDriverLocation(
+  driverId: number
+): Promise<{ latitude: number | null; longitude: number | null; locationUpdatedAt: string | null; isAvailable?: boolean; name?: string } | null> {
+  try {
+    return await jsonFetch(`/api/drivers/${driverId}/location`);
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Geocode an address to lat/lng. Prefers Google Maps Geocoding API when a key
  * is available (more accurate for Moroccan addresses), falls back to the free
  * OpenStreetMap Nominatim service. Always uses HTTPS and a hard timeout so a
