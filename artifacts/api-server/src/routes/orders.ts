@@ -531,7 +531,7 @@ router.post("/orders/:id/confirm-delivery", requireAuth, async (req: AuthedReque
 
   const code = typeof req.body?.otp === "string" ? req.body.otp.trim()
     : typeof req.body?.pickupCode === "string" ? req.body.pickupCode.trim() : "";
-  if (!/^\d{4,6}$/.test(code)) {
+  if (!/^\d{6}$/.test(code)) {
     res.status(400).json({ error: "Veuillez saisir le code OTP à 6 chiffres" });
     return;
   }

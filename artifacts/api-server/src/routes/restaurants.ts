@@ -238,7 +238,9 @@ router.delete("/restaurants/:id", requireRole("admin"), async (req: AuthedReques
   res.sendStatus(204);
 });
 
-router.get("/restaurants/:id/stats", async (req, res): Promise<void> => {
+// Restricted to the owning merchant or an admin — revenue and order counts
+// are commercially sensitive and must not be visible to competitors/customers.
+router.get("/restaurants/:id/stats", requireRole("admin", "restaurant_owner"), async (req: AuthedRequest, res): Promise<void> => {
   const params = GetRestaurantStatsParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });
@@ -246,6 +248,15 @@ router.get("/restaurants/:id/stats", async (req, res): Promise<void> => {
   }
 
   const id = params.data.id;
+
+  if (req.userRole !== "admin") {
+    const [owner] = await db.select({ ownerId: restaurantsTable.ownerId }).from(restaurantsTable).where(eq(restaurantsTable.id, id)).limit(1);
+    if (!owner) { res.status(404).json({ error: "Restaurant not found" }); return; }
+    if (owner.ownerId !== req.userId) {
+      res.status(403).json({ error: "Forbidden: you do not own this restaurant" });
+      return;
+    }
+  }
 
   const [orderStats] = await db
     .select({

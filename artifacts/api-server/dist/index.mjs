@@ -284213,13 +284213,24 @@ router3.delete("/restaurants/:id", requireRole("admin"), async (req, res) => {
   await db.delete(restaurantsTable).where(eq(restaurantsTable.id, params.data.id));
   res.sendStatus(204);
 });
-router3.get("/restaurants/:id/stats", async (req, res) => {
+router3.get("/restaurants/:id/stats", requireRole("admin", "restaurant_owner"), async (req, res) => {
   const params = GetRestaurantStatsParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });
     return;
   }
   const id = params.data.id;
+  if (req.userRole !== "admin") {
+    const [owner] = await db.select({ ownerId: restaurantsTable.ownerId }).from(restaurantsTable).where(eq(restaurantsTable.id, id)).limit(1);
+    if (!owner) {
+      res.status(404).json({ error: "Restaurant not found" });
+      return;
+    }
+    if (owner.ownerId !== req.userId) {
+      res.status(403).json({ error: "Forbidden: you do not own this restaurant" });
+      return;
+    }
+  }
   const [orderStats] = await db.select({
     totalOrders: count(),
     completedOrders: count(ordersTable.id),
@@ -285249,7 +285260,7 @@ router6.post("/orders/:id/confirm-delivery", requireAuth, async (req, res) => {
     return;
   }
   const code = typeof req.body?.otp === "string" ? req.body.otp.trim() : typeof req.body?.pickupCode === "string" ? req.body.pickupCode.trim() : "";
-  if (!/^\d{4,6}$/.test(code)) {
+  if (!/^\d{6}$/.test(code)) {
     res.status(400).json({ error: "Veuillez saisir le code OTP \xE0 6 chiffres" });
     return;
   }
@@ -285643,7 +285654,11 @@ var import_express8 = __toESM(require_express2(), 1);
 init_src();
 init_drizzle_orm();
 var router8 = (0, import_express8.Router)();
-router8.get("/drivers", async (req, res) => {
+router8.get("/drivers", requireAuth, async (req, res) => {
+  if (req.userRole !== "admin") {
+    res.status(403).json({ error: "Forbidden" });
+    return;
+  }
   const queryParams = ListDriversQueryParams.safeParse(req.query);
   let conditions = [];
   if (queryParams.success && queryParams.data.isAvailable !== void 0) {
@@ -285652,7 +285667,7 @@ router8.get("/drivers", async (req, res) => {
   const drivers2 = conditions.length > 0 ? await db.select().from(driversTable).where(and(...conditions)) : await db.select().from(driversTable);
   res.json(drivers2);
 });
-router8.get("/drivers/:id", async (req, res) => {
+router8.get("/drivers/:id", requireAuth, async (req, res) => {
   const params = GetDriverParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });
@@ -285661,6 +285676,10 @@ router8.get("/drivers/:id", async (req, res) => {
   const [driver] = await db.select().from(driversTable).where(eq(driversTable.id, params.data.id)).limit(1);
   if (!driver) {
     res.status(404).json({ error: "Driver not found" });
+    return;
+  }
+  if (req.userRole !== "admin" && driver.userId !== req.userId) {
+    res.status(403).json({ error: "Forbidden" });
     return;
   }
   res.json(driver);
@@ -285689,11 +285708,12 @@ router8.patch("/drivers/:id", requireAuth, async (req, res) => {
   res.json(driver);
 });
 router8.post("/drivers/:id/complete-profile", requireAuth, async (req, res) => {
-  const id = parseInt(req.params.id, 10);
-  if (Number.isNaN(id)) {
-    res.status(400).json({ error: "Invalid id" });
+  const params = GetDriverParams.safeParse(req.params);
+  if (!params.success) {
+    res.status(400).json({ error: params.error.message });
     return;
   }
+  const id = params.data.id;
   const [existing] = await db.select().from(driversTable).where(eq(driversTable.id, id)).limit(1);
   if (!existing) {
     res.status(404).json({ error: "Driver not found" });
@@ -285731,11 +285751,12 @@ router8.post("/drivers/:id/complete-profile", requireAuth, async (req, res) => {
   res.json(updated);
 });
 router8.patch("/drivers/:id/location", requireAuth, async (req, res) => {
-  const id = parseInt(req.params.id, 10);
-  if (isNaN(id)) {
-    res.status(400).json({ error: "Invalid driver id" });
+  const params = GetDriverParams.safeParse(req.params);
+  if (!params.success) {
+    res.status(400).json({ error: params.error.message });
     return;
   }
+  const id = params.data.id;
   const { latitude, longitude, destLat, destLng } = req.body ?? {};
   if (typeof latitude !== "number" || typeof longitude !== "number") {
     res.status(400).json({ error: "latitude and longitude (numbers) required" });
@@ -285788,11 +285809,12 @@ router8.patch("/drivers/:id/location", requireAuth, async (req, res) => {
   });
 });
 router8.post("/drivers/:id/heartbeat", requireAuth, async (req, res) => {
-  const id = parseInt(req.params.id, 10);
-  if (isNaN(id)) {
-    res.status(400).json({ error: "Invalid driver id" });
+  const params = GetDriverParams.safeParse(req.params);
+  if (!params.success) {
+    res.status(400).json({ error: params.error.message });
     return;
   }
+  const id = params.data.id;
   const [driver] = await db.select().from(driversTable).where(eq(driversTable.id, id)).limit(1);
   if (!driver) {
     res.status(404).json({ error: "Driver not found" });
@@ -285805,16 +285827,27 @@ router8.post("/drivers/:id/heartbeat", requireAuth, async (req, res) => {
   recordHeartbeat(id);
   res.json({ alive: true, ts: Date.now() });
 });
-router8.get("/drivers/:id/location", async (req, res) => {
-  const id = parseInt(req.params.id, 10);
-  if (isNaN(id)) {
-    res.status(400).json({ error: "Invalid driver id" });
+router8.get("/drivers/:id/location", requireAuth, async (req, res) => {
+  const params = GetDriverParams.safeParse(req.params);
+  if (!params.success) {
+    res.status(400).json({ error: params.error.message });
     return;
   }
-  const [driver] = await db.select().from(driversTable).where(eq(driversTable.id, id)).limit(1);
+  const [driver] = await db.select().from(driversTable).where(eq(driversTable.id, params.data.id)).limit(1);
   if (!driver) {
     res.status(404).json({ error: "Driver not found" });
     return;
+  }
+  if (req.userRole !== "admin" && driver.userId !== req.userId) {
+    const [activeOrder] = await db.select({ id: ordersTable.id }).from(ordersTable).where(and(
+      eq(ordersTable.driverId, params.data.id),
+      eq(ordersTable.userId, req.userId),
+      inArray(ordersTable.status, ["picked_up", "en_route"])
+    )).limit(1);
+    if (!activeOrder) {
+      res.status(403).json({ error: "Forbidden" });
+      return;
+    }
   }
   res.json({
     latitude: driver.latitude,

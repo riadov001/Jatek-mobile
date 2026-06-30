@@ -14,7 +14,15 @@ import {
 
 const router: IRouter = Router();
 
-router.get("/drivers", async (req, res): Promise<void> => {
+// Admin-only: lists driver PII (name, phone, national ID, etc). Drivers and
+// merchants never need the full roster — drivers see only their own profile
+// (below) and merchants never see drivers directly.
+router.get("/drivers", requireAuth, async (req: AuthedRequest, res): Promise<void> => {
+  if (req.userRole !== "admin") {
+    res.status(403).json({ error: "Forbidden" });
+    return;
+  }
+
   const queryParams = ListDriversQueryParams.safeParse(req.query);
 
   let conditions: any[] = [];
@@ -30,7 +38,7 @@ router.get("/drivers", async (req, res): Promise<void> => {
   res.json(drivers);
 });
 
-router.get("/drivers/:id", async (req, res): Promise<void> => {
+router.get("/drivers/:id", requireAuth, async (req: AuthedRequest, res): Promise<void> => {
   const params = GetDriverParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });
@@ -40,6 +48,15 @@ router.get("/drivers/:id", async (req, res): Promise<void> => {
   const [driver] = await db.select().from(driversTable).where(eq(driversTable.id, params.data.id)).limit(1);
   if (!driver) {
     res.status(404).json({ error: "Driver not found" });
+    return;
+  }
+
+  // Drivers' PII (phone, national ID, vehicle plate) is only visible to the
+  // driver themselves or an admin. Anyone else gets a 403 — public order
+  // tracking should use GET /orders/:id/tracking instead, which returns only
+  // the driver's first name + live position.
+  if (req.userRole !== "admin" && driver.userId !== req.userId) {
+    res.status(403).json({ error: "Forbidden" });
     return;
   }
 
@@ -79,9 +96,10 @@ router.patch("/drivers/:id", requireAuth, async (req: AuthedRequest, res): Promi
  * Complete the driver's mandatory profile (vehicle plate + national ID).
  * Sets `profileCompletedAt`, which gates the ability to accept deliveries.
  */
-router.post("/drivers/:id/complete-profile", requireAuth, async (req: any, res): Promise<void> => {
-  const id = parseInt(req.params.id as string, 10);
-  if (Number.isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+router.post("/drivers/:id/complete-profile", requireAuth, async (req: AuthedRequest, res): Promise<void> => {
+  const params = GetDriverParams.safeParse(req.params);
+  if (!params.success) { res.status(400).json({ error: params.error.message }); return; }
+  const id = params.data.id;
 
   const [existing] = await db.select().from(driversTable).where(eq(driversTable.id, id)).limit(1);
   if (!existing) { res.status(404).json({ error: "Driver not found" }); return; }
@@ -117,8 +135,9 @@ router.post("/drivers/:id/complete-profile", requireAuth, async (req: any, res):
 });
 
 router.patch("/drivers/:id/location", requireAuth, async (req: AuthedRequest, res): Promise<void> => {
-  const id = parseInt(req.params.id as string, 10);
-  if (isNaN(id)) { res.status(400).json({ error: "Invalid driver id" }); return; }
+  const params = GetDriverParams.safeParse(req.params);
+  if (!params.success) { res.status(400).json({ error: params.error.message }); return; }
+  const id = params.data.id;
 
   const { latitude, longitude, destLat, destLng } = req.body ?? {};
   if (typeof latitude !== "number" || typeof longitude !== "number") {
@@ -202,8 +221,9 @@ router.patch("/drivers/:id/location", requireAuth, async (req: AuthedRequest, re
  * watchdog doesn't flag them as offline.
  */
 router.post("/drivers/:id/heartbeat", requireAuth, async (req: AuthedRequest, res): Promise<void> => {
-  const id = parseInt(req.params.id as string, 10);
-  if (isNaN(id)) { res.status(400).json({ error: "Invalid driver id" }); return; }
+  const params = GetDriverParams.safeParse(req.params);
+  if (!params.success) { res.status(400).json({ error: params.error.message }); return; }
+  const id = params.data.id;
 
   const [driver] = await db.select().from(driversTable).where(eq(driversTable.id, id)).limit(1);
   if (!driver) { res.status(404).json({ error: "Driver not found" }); return; }
@@ -216,12 +236,32 @@ router.post("/drivers/:id/heartbeat", requireAuth, async (req: AuthedRequest, re
   res.json({ alive: true, ts: Date.now() });
 });
 
-router.get("/drivers/:id/location", async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id as string, 10);
-  if (isNaN(id)) { res.status(400).json({ error: "Invalid driver id" }); return; }
+// Authenticated only: a driver's live GPS coordinates are sensitive.
+// Allowed callers: an admin, the driver themselves, or a customer who
+// currently has an active (picked_up/en_route) order assigned to this
+// driver — covering the live order-tracking map on the customer app.
+router.get("/drivers/:id/location", requireAuth, async (req: AuthedRequest, res): Promise<void> => {
+  const params = GetDriverParams.safeParse(req.params);
+  if (!params.success) { res.status(400).json({ error: params.error.message }); return; }
 
-  const [driver] = await db.select().from(driversTable).where(eq(driversTable.id, id)).limit(1);
+  const [driver] = await db.select().from(driversTable).where(eq(driversTable.id, params.data.id)).limit(1);
   if (!driver) { res.status(404).json({ error: "Driver not found" }); return; }
+
+  if (req.userRole !== "admin" && driver.userId !== req.userId) {
+    const [activeOrder] = await db
+      .select({ id: ordersTable.id })
+      .from(ordersTable)
+      .where(and(
+        eq(ordersTable.driverId, params.data.id),
+        eq(ordersTable.userId, req.userId!),
+        inArray(ordersTable.status, ["picked_up", "en_route"]),
+      ))
+      .limit(1);
+    if (!activeOrder) {
+      res.status(403).json({ error: "Forbidden" });
+      return;
+    }
+  }
 
   res.json({
     latitude: driver.latitude,
