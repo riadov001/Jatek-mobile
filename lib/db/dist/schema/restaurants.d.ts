@@ -88,6 +88,40 @@ export declare const restaurantsTable: import("drizzle-orm/pg-core").PgTableWith
             identity: undefined;
             generated: undefined;
         }, {}, {}>;
+        latitude: import("drizzle-orm/pg-core").PgColumn<{
+            name: "latitude";
+            tableName: "restaurants";
+            dataType: "number";
+            columnType: "PgReal";
+            data: number;
+            driverParam: string | number;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        longitude: import("drizzle-orm/pg-core").PgColumn<{
+            name: "longitude";
+            tableName: "restaurants";
+            dataType: "number";
+            columnType: "PgReal";
+            data: number;
+            driverParam: string | number;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
         phone: import("drizzle-orm/pg-core").PgColumn<{
             name: "phone";
             tableName: "restaurants";
@@ -449,11 +483,13 @@ export declare const restaurantsTable: import("drizzle-orm/pg-core").PgTableWith
     dialect: "pg";
 }>;
 export declare const insertRestaurantSchema: z.ZodObject<{
-    name: z.ZodString;
-    phone: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    address: z.ZodString;
     ownerId: z.ZodInt;
+    name: z.ZodString;
     description: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    address: z.ZodString;
+    latitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    longitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    phone: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     imageUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     coverImageUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     logoUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;

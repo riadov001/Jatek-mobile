@@ -8,6 +8,9 @@ export const restaurantsTable = pgTable("restaurants", {
   name: text("name").notNull(),
   description: text("description"),
   address: text("address").notNull(),
+  /** Restaurant location, used for live-tracking route/ETA rendering. */
+  latitude: real("latitude"),
+  longitude: real("longitude"),
   phone: text("phone"),
   imageUrl: text("image_url"),
   coverImageUrl: text("cover_image_url"),

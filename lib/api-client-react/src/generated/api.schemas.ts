@@ -111,6 +111,10 @@ export interface Restaurant {
   description?: string | null;
   address: string;
   /** @nullable */
+  latitude?: number | null;
+  /** @nullable */
+  longitude?: number | null;
+  /** @nullable */
   phone?: string | null;
   /** @nullable */
   imageUrl?: string | null;
@@ -263,6 +267,10 @@ export interface Order {
   total: number;
   deliveryAddress: string;
   /** @nullable */
+  deliveryLatitude?: number | null;
+  /** @nullable */
+  deliveryLongitude?: number | null;
+  /** @nullable */
   notes?: string | null;
   /** @nullable */
   estimatedDeliveryTime?: number | null;
@@ -285,6 +293,8 @@ export type CreateOrderBodyItemsItem = {
 export interface CreateOrderBody {
   restaurantId: number;
   deliveryAddress: string;
+  deliveryLatitude?: number;
+  deliveryLongitude?: number;
   notes?: string;
   items: CreateOrderBodyItemsItem[];
 }

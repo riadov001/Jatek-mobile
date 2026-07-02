@@ -3472,6 +3472,14 @@ components:
             - "null"
         address:
           type: string
+        latitude:
+          type:
+            - number
+            - "null"
+        longitude:
+          type:
+            - number
+            - "null"
         phone:
           type:
             - string
@@ -3780,6 +3788,14 @@ components:
           type: number
         deliveryAddress:
           type: string
+        deliveryLatitude:
+          type:
+            - number
+            - "null"
+        deliveryLongitude:
+          type:
+            - number
+            - "null"
         notes:
           type:
             - string
@@ -3831,6 +3847,10 @@ components:
           type: integer
         deliveryAddress:
           type: string
+        deliveryLatitude:
+          type: number
+        deliveryLongitude:
+          type: number
         notes:
           type: string
         items:

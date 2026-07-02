@@ -17,6 +17,9 @@ export const ordersTable = pgTable("orders", {
   discountAmount: real("discount_amount").notNull().default(0),
   total: real("total").notNull(),
   deliveryAddress: text("delivery_address").notNull(),
+  /** Delivery destination coordinates, used for live-tracking route/ETA rendering. */
+  deliveryLatitude: real("delivery_latitude"),
+  deliveryLongitude: real("delivery_longitude"),
   notes: text("notes"),
   estimatedDeliveryTime: integer("estimated_delivery_time"),
   /** 3-digit numeric code printed on the kitchen ticket for in-store pickup. */

@@ -154,6 +154,8 @@ export declare const GetRecentOrdersResponseItem: zod.ZodObject<{
     deliveryFee: zod.ZodNumber;
     total: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     items: zod.ZodArray<zod.ZodObject<{
@@ -209,6 +211,8 @@ export declare const GetRecentOrdersResponseItem: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -237,6 +241,8 @@ export declare const GetRecentOrdersResponseItem: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -255,6 +261,8 @@ export declare const GetRecentOrdersResponse: zod.ZodArray<zod.ZodObject<{
     deliveryFee: zod.ZodNumber;
     total: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     items: zod.ZodArray<zod.ZodObject<{
@@ -310,6 +318,8 @@ export declare const GetRecentOrdersResponse: zod.ZodArray<zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -338,6 +348,8 @@ export declare const GetRecentOrdersResponse: zod.ZodArray<zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -1360,6 +1372,8 @@ export declare const ListBackendOrdersResponseItem: zod.ZodObject<{
     deliveryFee: zod.ZodNumber;
     total: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     items: zod.ZodArray<zod.ZodObject<{
@@ -1415,6 +1429,8 @@ export declare const ListBackendOrdersResponseItem: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -1443,6 +1459,8 @@ export declare const ListBackendOrdersResponseItem: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -1461,6 +1479,8 @@ export declare const ListBackendOrdersResponse: zod.ZodArray<zod.ZodObject<{
     deliveryFee: zod.ZodNumber;
     total: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     items: zod.ZodArray<zod.ZodObject<{
@@ -1516,6 +1536,8 @@ export declare const ListBackendOrdersResponse: zod.ZodArray<zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -1544,6 +1566,8 @@ export declare const ListBackendOrdersResponse: zod.ZodArray<zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -1755,6 +1779,8 @@ export declare const ListBackendShopsResponseItem: zod.ZodObject<{
     name: zod.ZodString;
     description: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     address: zod.ZodString;
+    latitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    longitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     phone: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     imageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     coverImageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
@@ -1790,6 +1816,8 @@ export declare const ListBackendShopsResponseItem: zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -1816,6 +1844,8 @@ export declare const ListBackendShopsResponseItem: zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -1834,6 +1864,8 @@ export declare const ListBackendShopsResponse: zod.ZodArray<zod.ZodObject<{
     name: zod.ZodString;
     description: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     address: zod.ZodString;
+    latitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    longitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     phone: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     imageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     coverImageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
@@ -1869,6 +1901,8 @@ export declare const ListBackendShopsResponse: zod.ZodArray<zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -1895,6 +1929,8 @@ export declare const ListBackendShopsResponse: zod.ZodArray<zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -2953,6 +2989,8 @@ export declare const ListFavoritesResponseItem: zod.ZodObject<{
         name: zod.ZodString;
         description: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
         address: zod.ZodString;
+        latitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+        longitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
         phone: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
         imageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
         coverImageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
@@ -2988,6 +3026,8 @@ export declare const ListFavoritesResponseItem: zod.ZodObject<{
         deliveryFee?: number | null | undefined;
         phone?: string | null | undefined;
         rating?: number | null | undefined;
+        latitude?: number | null | undefined;
+        longitude?: number | null | undefined;
         profileCompletedAt?: Date | null | undefined;
         description?: string | null | undefined;
         imageUrl?: string | null | undefined;
@@ -3014,6 +3054,8 @@ export declare const ListFavoritesResponseItem: zod.ZodObject<{
         deliveryFee?: number | null | undefined;
         phone?: string | null | undefined;
         rating?: number | null | undefined;
+        latitude?: number | null | undefined;
+        longitude?: number | null | undefined;
         profileCompletedAt?: Date | null | undefined;
         description?: string | null | undefined;
         imageUrl?: string | null | undefined;
@@ -3045,6 +3087,8 @@ export declare const ListFavoritesResponseItem: zod.ZodObject<{
         deliveryFee?: number | null | undefined;
         phone?: string | null | undefined;
         rating?: number | null | undefined;
+        latitude?: number | null | undefined;
+        longitude?: number | null | undefined;
         profileCompletedAt?: Date | null | undefined;
         description?: string | null | undefined;
         imageUrl?: string | null | undefined;
@@ -3076,6 +3120,8 @@ export declare const ListFavoritesResponseItem: zod.ZodObject<{
         deliveryFee?: number | null | undefined;
         phone?: string | null | undefined;
         rating?: number | null | undefined;
+        latitude?: number | null | undefined;
+        longitude?: number | null | undefined;
         profileCompletedAt?: Date | null | undefined;
         description?: string | null | undefined;
         imageUrl?: string | null | undefined;
@@ -3099,6 +3145,8 @@ export declare const ListFavoritesResponse: zod.ZodArray<zod.ZodObject<{
         name: zod.ZodString;
         description: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
         address: zod.ZodString;
+        latitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+        longitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
         phone: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
         imageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
         coverImageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
@@ -3134,6 +3182,8 @@ export declare const ListFavoritesResponse: zod.ZodArray<zod.ZodObject<{
         deliveryFee?: number | null | undefined;
         phone?: string | null | undefined;
         rating?: number | null | undefined;
+        latitude?: number | null | undefined;
+        longitude?: number | null | undefined;
         profileCompletedAt?: Date | null | undefined;
         description?: string | null | undefined;
         imageUrl?: string | null | undefined;
@@ -3160,6 +3210,8 @@ export declare const ListFavoritesResponse: zod.ZodArray<zod.ZodObject<{
         deliveryFee?: number | null | undefined;
         phone?: string | null | undefined;
         rating?: number | null | undefined;
+        latitude?: number | null | undefined;
+        longitude?: number | null | undefined;
         profileCompletedAt?: Date | null | undefined;
         description?: string | null | undefined;
         imageUrl?: string | null | undefined;
@@ -3191,6 +3243,8 @@ export declare const ListFavoritesResponse: zod.ZodArray<zod.ZodObject<{
         deliveryFee?: number | null | undefined;
         phone?: string | null | undefined;
         rating?: number | null | undefined;
+        latitude?: number | null | undefined;
+        longitude?: number | null | undefined;
         profileCompletedAt?: Date | null | undefined;
         description?: string | null | undefined;
         imageUrl?: string | null | undefined;
@@ -3222,6 +3276,8 @@ export declare const ListFavoritesResponse: zod.ZodArray<zod.ZodObject<{
         deliveryFee?: number | null | undefined;
         phone?: string | null | undefined;
         rating?: number | null | undefined;
+        latitude?: number | null | undefined;
+        longitude?: number | null | undefined;
         profileCompletedAt?: Date | null | undefined;
         description?: string | null | undefined;
         imageUrl?: string | null | undefined;
@@ -3335,6 +3391,8 @@ export declare const ExportMyDataResponse: zod.ZodObject<{
         deliveryFee: zod.ZodNumber;
         total: zod.ZodNumber;
         deliveryAddress: zod.ZodString;
+        deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+        deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
         notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
         estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
         items: zod.ZodArray<zod.ZodObject<{
@@ -3390,6 +3448,8 @@ export declare const ExportMyDataResponse: zod.ZodObject<{
         }[];
         updatedAt: Date;
         driverId?: number | null | undefined;
+        deliveryLatitude?: number | null | undefined;
+        deliveryLongitude?: number | null | undefined;
         notes?: string | null | undefined;
         estimatedDeliveryTime?: number | null | undefined;
         reference?: string | null | undefined;
@@ -3418,6 +3478,8 @@ export declare const ExportMyDataResponse: zod.ZodObject<{
         }[];
         updatedAt: Date;
         driverId?: number | null | undefined;
+        deliveryLatitude?: number | null | undefined;
+        deliveryLongitude?: number | null | undefined;
         notes?: string | null | undefined;
         estimatedDeliveryTime?: number | null | undefined;
         reference?: string | null | undefined;
@@ -3698,6 +3760,8 @@ export declare const ExportMyDataResponse: zod.ZodObject<{
         }[];
         updatedAt: Date;
         driverId?: number | null | undefined;
+        deliveryLatitude?: number | null | undefined;
+        deliveryLongitude?: number | null | undefined;
         notes?: string | null | undefined;
         estimatedDeliveryTime?: number | null | undefined;
         reference?: string | null | undefined;
@@ -3826,6 +3890,8 @@ export declare const ExportMyDataResponse: zod.ZodObject<{
         }[];
         updatedAt: Date;
         driverId?: number | null | undefined;
+        deliveryLatitude?: number | null | undefined;
+        deliveryLongitude?: number | null | undefined;
         notes?: string | null | undefined;
         estimatedDeliveryTime?: number | null | undefined;
         reference?: string | null | undefined;
@@ -4158,6 +4224,8 @@ export declare const ListOrdersResponseItem: zod.ZodObject<{
     deliveryFee: zod.ZodNumber;
     total: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     items: zod.ZodArray<zod.ZodObject<{
@@ -4213,6 +4281,8 @@ export declare const ListOrdersResponseItem: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -4241,6 +4311,8 @@ export declare const ListOrdersResponseItem: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -4259,6 +4331,8 @@ export declare const ListOrdersResponse: zod.ZodArray<zod.ZodObject<{
     deliveryFee: zod.ZodNumber;
     total: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     items: zod.ZodArray<zod.ZodObject<{
@@ -4314,6 +4388,8 @@ export declare const ListOrdersResponse: zod.ZodArray<zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -4342,6 +4418,8 @@ export declare const ListOrdersResponse: zod.ZodArray<zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -4355,6 +4433,8 @@ export declare const ListOrdersResponse: zod.ZodArray<zod.ZodObject<{
 export declare const CreateOrderBody: zod.ZodObject<{
     restaurantId: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNumber>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNumber>;
     notes: zod.ZodOptional<zod.ZodString>;
     items: zod.ZodArray<zod.ZodObject<{
         menuItemId: zod.ZodNumber;
@@ -4373,6 +4453,8 @@ export declare const CreateOrderBody: zod.ZodObject<{
         menuItemId: number;
         quantity: number;
     }[];
+    deliveryLatitude?: number | undefined;
+    deliveryLongitude?: number | undefined;
     notes?: string | undefined;
 }, {
     restaurantId: number;
@@ -4381,6 +4463,8 @@ export declare const CreateOrderBody: zod.ZodObject<{
         menuItemId: number;
         quantity: number;
     }[];
+    deliveryLatitude?: number | undefined;
+    deliveryLongitude?: number | undefined;
     notes?: string | undefined;
 }>;
 /**
@@ -4405,6 +4489,8 @@ export declare const GetOrderResponse: zod.ZodObject<{
     deliveryFee: zod.ZodNumber;
     total: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     items: zod.ZodArray<zod.ZodObject<{
@@ -4460,6 +4546,8 @@ export declare const GetOrderResponse: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -4488,6 +4576,8 @@ export declare const GetOrderResponse: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -4523,6 +4613,8 @@ export declare const AcceptOrderDeliveryResponse: zod.ZodObject<{
     deliveryFee: zod.ZodNumber;
     total: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     items: zod.ZodArray<zod.ZodObject<{
@@ -4578,6 +4670,8 @@ export declare const AcceptOrderDeliveryResponse: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -4606,6 +4700,8 @@ export declare const AcceptOrderDeliveryResponse: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -4642,6 +4738,8 @@ export declare const ConfirmOrderDeliveryResponse: zod.ZodObject<{
     deliveryFee: zod.ZodNumber;
     total: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     items: zod.ZodArray<zod.ZodObject<{
@@ -4697,6 +4795,8 @@ export declare const ConfirmOrderDeliveryResponse: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -4725,6 +4825,8 @@ export declare const ConfirmOrderDeliveryResponse: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -4799,6 +4901,8 @@ export declare const UpdateOrderStatusResponse: zod.ZodObject<{
     deliveryFee: zod.ZodNumber;
     total: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     items: zod.ZodArray<zod.ZodObject<{
@@ -4854,6 +4958,8 @@ export declare const UpdateOrderStatusResponse: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -4882,6 +4988,8 @@ export declare const UpdateOrderStatusResponse: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -4903,6 +5011,8 @@ export declare const GetActiveOrdersResponseItem: zod.ZodObject<{
     deliveryFee: zod.ZodNumber;
     total: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     items: zod.ZodArray<zod.ZodObject<{
@@ -4958,6 +5068,8 @@ export declare const GetActiveOrdersResponseItem: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -4986,6 +5098,8 @@ export declare const GetActiveOrdersResponseItem: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -5004,6 +5118,8 @@ export declare const GetActiveOrdersResponse: zod.ZodArray<zod.ZodObject<{
     deliveryFee: zod.ZodNumber;
     total: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     items: zod.ZodArray<zod.ZodObject<{
@@ -5059,6 +5175,8 @@ export declare const GetActiveOrdersResponse: zod.ZodArray<zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -5087,6 +5205,8 @@ export declare const GetActiveOrdersResponse: zod.ZodArray<zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -5108,6 +5228,8 @@ export declare const GetAvailableOrdersResponseItem: zod.ZodObject<{
     deliveryFee: zod.ZodNumber;
     total: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     items: zod.ZodArray<zod.ZodObject<{
@@ -5163,6 +5285,8 @@ export declare const GetAvailableOrdersResponseItem: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -5191,6 +5315,8 @@ export declare const GetAvailableOrdersResponseItem: zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -5209,6 +5335,8 @@ export declare const GetAvailableOrdersResponse: zod.ZodArray<zod.ZodObject<{
     deliveryFee: zod.ZodNumber;
     total: zod.ZodNumber;
     deliveryAddress: zod.ZodString;
+    deliveryLatitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    deliveryLongitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     notes: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     estimatedDeliveryTime: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     items: zod.ZodArray<zod.ZodObject<{
@@ -5264,6 +5392,8 @@ export declare const GetAvailableOrdersResponse: zod.ZodArray<zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -5292,6 +5422,8 @@ export declare const GetAvailableOrdersResponse: zod.ZodArray<zod.ZodObject<{
     }[];
     updatedAt: Date;
     driverId?: number | null | undefined;
+    deliveryLatitude?: number | null | undefined;
+    deliveryLongitude?: number | null | undefined;
     notes?: string | null | undefined;
     estimatedDeliveryTime?: number | null | undefined;
     reference?: string | null | undefined;
@@ -5731,6 +5863,8 @@ export declare const ListRestaurantsResponseItem: zod.ZodObject<{
     name: zod.ZodString;
     description: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     address: zod.ZodString;
+    latitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    longitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     phone: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     imageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     coverImageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
@@ -5766,6 +5900,8 @@ export declare const ListRestaurantsResponseItem: zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -5792,6 +5928,8 @@ export declare const ListRestaurantsResponseItem: zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -5810,6 +5948,8 @@ export declare const ListRestaurantsResponse: zod.ZodArray<zod.ZodObject<{
     name: zod.ZodString;
     description: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     address: zod.ZodString;
+    latitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    longitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     phone: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     imageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     coverImageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
@@ -5845,6 +5985,8 @@ export declare const ListRestaurantsResponse: zod.ZodArray<zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -5871,6 +6013,8 @@ export declare const ListRestaurantsResponse: zod.ZodArray<zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -5946,6 +6090,8 @@ export declare const GetRestaurantResponse: zod.ZodObject<{
     name: zod.ZodString;
     description: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     address: zod.ZodString;
+    latitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    longitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     phone: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     imageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     coverImageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
@@ -5981,6 +6127,8 @@ export declare const GetRestaurantResponse: zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -6007,6 +6155,8 @@ export declare const GetRestaurantResponse: zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -6085,6 +6235,8 @@ export declare const UpdateRestaurantResponse: zod.ZodObject<{
     name: zod.ZodString;
     description: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     address: zod.ZodString;
+    latitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    longitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     phone: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     imageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     coverImageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
@@ -6120,6 +6272,8 @@ export declare const UpdateRestaurantResponse: zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -6146,6 +6300,8 @@ export declare const UpdateRestaurantResponse: zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -6201,6 +6357,8 @@ export declare const CompleteRestaurantProfileResponse: zod.ZodObject<{
     name: zod.ZodString;
     description: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     address: zod.ZodString;
+    latitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    longitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     phone: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     imageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     coverImageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
@@ -6236,6 +6394,8 @@ export declare const CompleteRestaurantProfileResponse: zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -6262,6 +6422,8 @@ export declare const CompleteRestaurantProfileResponse: zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -6436,6 +6598,8 @@ export declare const GetFeaturedRestaurantsResponseItem: zod.ZodObject<{
     name: zod.ZodString;
     description: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     address: zod.ZodString;
+    latitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    longitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     phone: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     imageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     coverImageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
@@ -6471,6 +6635,8 @@ export declare const GetFeaturedRestaurantsResponseItem: zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -6497,6 +6663,8 @@ export declare const GetFeaturedRestaurantsResponseItem: zod.ZodObject<{
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -6515,6 +6683,8 @@ export declare const GetFeaturedRestaurantsResponse: zod.ZodArray<zod.ZodObject<
     name: zod.ZodString;
     description: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     address: zod.ZodString;
+    latitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
+    longitude: zod.ZodOptional<zod.ZodNullable<zod.ZodNumber>>;
     phone: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     imageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
     coverImageUrl: zod.ZodOptional<zod.ZodNullable<zod.ZodString>>;
@@ -6550,6 +6720,8 @@ export declare const GetFeaturedRestaurantsResponse: zod.ZodArray<zod.ZodObject<
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
@@ -6576,6 +6748,8 @@ export declare const GetFeaturedRestaurantsResponse: zod.ZodArray<zod.ZodObject<
     deliveryFee?: number | null | undefined;
     phone?: string | null | undefined;
     rating?: number | null | undefined;
+    latitude?: number | null | undefined;
+    longitude?: number | null | undefined;
     profileCompletedAt?: Date | null | undefined;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;

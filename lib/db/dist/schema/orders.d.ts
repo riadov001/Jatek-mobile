@@ -224,6 +224,40 @@ export declare const ordersTable: import("drizzle-orm/pg-core").PgTableWithColum
             identity: undefined;
             generated: undefined;
         }, {}, {}>;
+        deliveryLatitude: import("drizzle-orm/pg-core").PgColumn<{
+            name: "delivery_latitude";
+            tableName: "orders";
+            dataType: "number";
+            columnType: "PgReal";
+            data: number;
+            driverParam: string | number;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        deliveryLongitude: import("drizzle-orm/pg-core").PgColumn<{
+            name: "delivery_longitude";
+            tableName: "orders";
+            dataType: "number";
+            columnType: "PgReal";
+            data: number;
+            driverParam: string | number;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
         notes: import("drizzle-orm/pg-core").PgColumn<{
             name: "notes";
             tableName: "orders";
@@ -592,18 +626,20 @@ export declare const orderItemsTable: import("drizzle-orm/pg-core").PgTableWithC
     dialect: "pg";
 }>;
 export declare const insertOrderSchema: z.ZodObject<{
-    restaurantId: z.ZodInt;
+    deliveryFee: z.ZodOptional<z.ZodNumber>;
     reference: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     userId: z.ZodInt;
+    restaurantId: z.ZodInt;
     driverId: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     restaurantName: z.ZodString;
     userName: z.ZodString;
     status: z.ZodOptional<z.ZodString>;
     subtotal: z.ZodNumber;
-    deliveryFee: z.ZodOptional<z.ZodNumber>;
     discountAmount: z.ZodOptional<z.ZodNumber>;
     total: z.ZodNumber;
     deliveryAddress: z.ZodString;
+    deliveryLatitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    deliveryLongitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     notes: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     estimatedDeliveryTime: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     kitchenCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;

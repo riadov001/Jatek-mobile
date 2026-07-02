@@ -112,6 +112,10 @@ router.post("/orders", requireAuth, async (req: AuthedRequest, res): Promise<voi
   }
 
   const { restaurantId, deliveryAddress, notes, items } = parsed.data;
+  const { deliveryLatitude, deliveryLongitude } = req.body as {
+    deliveryLatitude?: number;
+    deliveryLongitude?: number;
+  };
   const userId = req.userId!;
   const { promoCode, deliveryType, scheduledFor, isContactless } = req.body as {
     promoCode?: string;
@@ -199,6 +203,8 @@ router.post("/orders", requireAuth, async (req: AuthedRequest, res): Promise<voi
     discountAmount,
     total,
     deliveryAddress,
+    deliveryLatitude: typeof deliveryLatitude === "number" ? deliveryLatitude : null,
+    deliveryLongitude: typeof deliveryLongitude === "number" ? deliveryLongitude : null,
     notes: notes ?? null,
     estimatedDeliveryTime: restaurant.deliveryTime || 30,
     kitchenCode: generateKitchenCode(),
