@@ -60492,6 +60492,9 @@ var init_restaurants = __esm({
       name: text("name").notNull(),
       description: text("description"),
       address: text("address").notNull(),
+      /** Restaurant location, used for live-tracking route/ETA rendering. */
+      latitude: real("latitude"),
+      longitude: real("longitude"),
       phone: text("phone"),
       imageUrl: text("image_url"),
       coverImageUrl: text("cover_image_url"),
@@ -60577,6 +60580,9 @@ var init_orders = __esm({
       discountAmount: real("discount_amount").notNull().default(0),
       total: real("total").notNull(),
       deliveryAddress: text("delivery_address").notNull(),
+      /** Delivery destination coordinates, used for live-tracking route/ETA rendering. */
+      deliveryLatitude: real("delivery_latitude"),
+      deliveryLongitude: real("delivery_longitude"),
       notes: text("notes"),
       estimatedDeliveryTime: integer("estimated_delivery_time"),
       /** 3-digit numeric code printed on the kitchen ticket for in-store pickup. */
@@ -279331,6 +279337,8 @@ var GetRecentOrdersResponseItem = objectType({
   deliveryFee: numberType(),
   total: numberType(),
   deliveryAddress: stringType(),
+  deliveryLatitude: numberType().nullish(),
+  deliveryLongitude: numberType().nullish(),
   notes: stringType().nullish(),
   estimatedDeliveryTime: numberType().nullish(),
   items: arrayType(
@@ -279636,6 +279644,8 @@ var ListBackendOrdersResponseItem = objectType({
   deliveryFee: numberType(),
   total: numberType(),
   deliveryAddress: stringType(),
+  deliveryLatitude: numberType().nullish(),
+  deliveryLongitude: numberType().nullish(),
   notes: stringType().nullish(),
   estimatedDeliveryTime: numberType().nullish(),
   items: arrayType(
@@ -279710,6 +279720,8 @@ var ListBackendShopsResponseItem = objectType({
   name: stringType(),
   description: stringType().nullish(),
   address: stringType(),
+  latitude: numberType().nullish(),
+  longitude: numberType().nullish(),
   phone: stringType().nullish(),
   imageUrl: stringType().nullish(),
   coverImageUrl: stringType().nullish(),
@@ -280059,6 +280071,8 @@ var ListFavoritesResponseItem = objectType({
     name: stringType(),
     description: stringType().nullish(),
     address: stringType(),
+    latitude: numberType().nullish(),
+    longitude: numberType().nullish(),
     phone: stringType().nullish(),
     imageUrl: stringType().nullish(),
     coverImageUrl: stringType().nullish(),
@@ -280136,6 +280150,8 @@ var ExportMyDataResponse = objectType({
       deliveryFee: numberType(),
       total: numberType(),
       deliveryAddress: stringType(),
+      deliveryLatitude: numberType().nullish(),
+      deliveryLongitude: numberType().nullish(),
       notes: stringType().nullish(),
       estimatedDeliveryTime: numberType().nullish(),
       items: arrayType(
@@ -280356,6 +280372,8 @@ var ListOrdersResponseItem = objectType({
   deliveryFee: numberType(),
   total: numberType(),
   deliveryAddress: stringType(),
+  deliveryLatitude: numberType().nullish(),
+  deliveryLongitude: numberType().nullish(),
   notes: stringType().nullish(),
   estimatedDeliveryTime: numberType().nullish(),
   items: arrayType(
@@ -280379,6 +280397,8 @@ var ListOrdersResponse = arrayType(ListOrdersResponseItem);
 var CreateOrderBody = objectType({
   restaurantId: numberType(),
   deliveryAddress: stringType(),
+  deliveryLatitude: numberType().optional(),
+  deliveryLongitude: numberType().optional(),
   notes: stringType().optional(),
   items: arrayType(
     objectType({
@@ -280411,6 +280431,8 @@ var GetOrderResponse = objectType({
   deliveryFee: numberType(),
   total: numberType(),
   deliveryAddress: stringType(),
+  deliveryLatitude: numberType().nullish(),
+  deliveryLongitude: numberType().nullish(),
   notes: stringType().nullish(),
   estimatedDeliveryTime: numberType().nullish(),
   items: arrayType(
@@ -280457,6 +280479,8 @@ var AcceptOrderDeliveryResponse = objectType({
   deliveryFee: numberType(),
   total: numberType(),
   deliveryAddress: stringType(),
+  deliveryLatitude: numberType().nullish(),
+  deliveryLongitude: numberType().nullish(),
   notes: stringType().nullish(),
   estimatedDeliveryTime: numberType().nullish(),
   items: arrayType(
@@ -280504,6 +280528,8 @@ var ConfirmOrderDeliveryResponse = objectType({
   deliveryFee: numberType(),
   total: numberType(),
   deliveryAddress: stringType(),
+  deliveryLatitude: numberType().nullish(),
+  deliveryLongitude: numberType().nullish(),
   notes: stringType().nullish(),
   estimatedDeliveryTime: numberType().nullish(),
   items: arrayType(
@@ -280572,6 +280598,8 @@ var UpdateOrderStatusResponse = objectType({
   deliveryFee: numberType(),
   total: numberType(),
   deliveryAddress: stringType(),
+  deliveryLatitude: numberType().nullish(),
+  deliveryLongitude: numberType().nullish(),
   notes: stringType().nullish(),
   estimatedDeliveryTime: numberType().nullish(),
   items: arrayType(
@@ -280612,6 +280640,8 @@ var GetActiveOrdersResponseItem = objectType({
   deliveryFee: numberType(),
   total: numberType(),
   deliveryAddress: stringType(),
+  deliveryLatitude: numberType().nullish(),
+  deliveryLongitude: numberType().nullish(),
   notes: stringType().nullish(),
   estimatedDeliveryTime: numberType().nullish(),
   items: arrayType(
@@ -280653,6 +280683,8 @@ var GetAvailableOrdersResponseItem = objectType({
   deliveryFee: numberType(),
   total: numberType(),
   deliveryAddress: stringType(),
+  deliveryLatitude: numberType().nullish(),
+  deliveryLongitude: numberType().nullish(),
   notes: stringType().nullish(),
   estimatedDeliveryTime: numberType().nullish(),
   items: arrayType(
@@ -280809,6 +280841,8 @@ var ListRestaurantsResponseItem = objectType({
   name: stringType(),
   description: stringType().nullish(),
   address: stringType(),
+  latitude: numberType().nullish(),
+  longitude: numberType().nullish(),
   phone: stringType().nullish(),
   imageUrl: stringType().nullish(),
   coverImageUrl: stringType().nullish(),
@@ -280855,6 +280889,8 @@ var GetRestaurantResponse = objectType({
   name: stringType(),
   description: stringType().nullish(),
   address: stringType(),
+  latitude: numberType().nullish(),
+  longitude: numberType().nullish(),
   phone: stringType().nullish(),
   imageUrl: stringType().nullish(),
   coverImageUrl: stringType().nullish(),
@@ -280902,6 +280938,8 @@ var UpdateRestaurantResponse = objectType({
   name: stringType(),
   description: stringType().nullish(),
   address: stringType(),
+  latitude: numberType().nullish(),
+  longitude: numberType().nullish(),
   phone: stringType().nullish(),
   imageUrl: stringType().nullish(),
   coverImageUrl: stringType().nullish(),
@@ -280942,6 +280980,8 @@ var CompleteRestaurantProfileResponse = objectType({
   name: stringType(),
   description: stringType().nullish(),
   address: stringType(),
+  latitude: numberType().nullish(),
+  longitude: numberType().nullish(),
   phone: stringType().nullish(),
   imageUrl: stringType().nullish(),
   coverImageUrl: stringType().nullish(),
@@ -281011,6 +281051,8 @@ var GetFeaturedRestaurantsResponseItem = objectType({
   name: stringType(),
   description: stringType().nullish(),
   address: stringType(),
+  latitude: numberType().nullish(),
+  longitude: numberType().nullish(),
   phone: stringType().nullish(),
   imageUrl: stringType().nullish(),
   coverImageUrl: stringType().nullish(),
@@ -284956,6 +284998,7 @@ router6.post("/orders", requireAuth, async (req, res) => {
     return;
   }
   const { restaurantId, deliveryAddress, notes, items } = parsed.data;
+  const { deliveryLatitude, deliveryLongitude } = req.body;
   const userId = req.userId;
   const { promoCode, deliveryType, scheduledFor, isContactless } = req.body;
   const [restaurant] = await db.select().from(restaurantsTable).where(eq(restaurantsTable.id, restaurantId)).limit(1);
@@ -285019,6 +285062,8 @@ router6.post("/orders", requireAuth, async (req, res) => {
     discountAmount,
     total,
     deliveryAddress,
+    deliveryLatitude: typeof deliveryLatitude === "number" ? deliveryLatitude : null,
+    deliveryLongitude: typeof deliveryLongitude === "number" ? deliveryLongitude : null,
     notes: notes ?? null,
     estimatedDeliveryTime: restaurant.deliveryTime || 30,
     kitchenCode: generateKitchenCode(),
