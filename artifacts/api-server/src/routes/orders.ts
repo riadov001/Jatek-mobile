@@ -159,6 +159,7 @@ router.post("/orders", requireAuth, async (req: AuthedRequest, res): Promise<voi
 
   let deliveryFee = restaurant.deliveryFee || 0;
   let discountAmount = 0;
+  let isFreeDeliveryPromo = false;
   let appliedPromoId: number | null = null;
 
   // Apply promo code if provided
@@ -177,6 +178,7 @@ router.post("/orders", requireAuth, async (req: AuthedRequest, res): Promise<voi
       } else if (promo.type === "free_delivery") {
         discountAmount = deliveryFee;
         deliveryFee = 0;
+        isFreeDeliveryPromo = true;
       }
       discountAmount = Math.round(discountAmount * 100) / 100;
       appliedPromoId = promo.id;
@@ -188,7 +190,11 @@ router.post("/orders", requireAuth, async (req: AuthedRequest, res): Promise<voi
     }
   }
 
-  const total = Math.max(0, subtotal + deliveryFee - discountAmount);
+  // For "free_delivery" promos, discountAmount records the waived delivery
+  // fee for display/history purposes only — deliveryFee has already been
+  // zeroed out above, so it must NOT be subtracted again here or the
+  // customer would be charged less than the subtotal.
+  const total = Math.max(0, subtotal + deliveryFee - (isFreeDeliveryPromo ? 0 : discountAmount));
   const reference = await generateUniqueOrderReference();
 
   const [order] = await db.insert(ordersTable).values({

@@ -285031,6 +285031,7 @@ router6.post("/orders", requireAuth, async (req, res) => {
   }
   let deliveryFee = restaurant.deliveryFee || 0;
   let discountAmount = 0;
+  let isFreeDeliveryPromo = false;
   let appliedPromoId = null;
   if (promoCode) {
     const [promo] = await db.select().from(promoCodesTable).where(eq(promoCodesTable.code, promoCode.toUpperCase().trim())).limit(1);
@@ -285042,13 +285043,14 @@ router6.post("/orders", requireAuth, async (req, res) => {
       } else if (promo.type === "free_delivery") {
         discountAmount = deliveryFee;
         deliveryFee = 0;
+        isFreeDeliveryPromo = true;
       }
       discountAmount = Math.round(discountAmount * 100) / 100;
       appliedPromoId = promo.id;
       await db.update(promoCodesTable).set({ usedCount: promo.usedCount + 1 }).where(eq(promoCodesTable.id, promo.id));
     }
   }
-  const total = Math.max(0, subtotal + deliveryFee - discountAmount);
+  const total = Math.max(0, subtotal + deliveryFee - (isFreeDeliveryPromo ? 0 : discountAmount));
   const reference = await generateUniqueOrderReference();
   const [order] = await db.insert(ordersTable).values({
     reference,
