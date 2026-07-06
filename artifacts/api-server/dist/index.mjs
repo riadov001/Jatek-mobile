@@ -284957,7 +284957,7 @@ router6.get("/orders/active", async (req, res) => {
   );
   res.json(ordersWithItems);
 });
-router6.get("/orders/available", async (req, res) => {
+router6.get("/orders/available", requireAuth, async (req, res) => {
   const orders = await db.select().from(ordersTable).where(and(eq(ordersTable.status, "ready"), isNull(ordersTable.driverId)));
   const ordersWithItems = await Promise.all(
     orders.map(async (o) => {
@@ -285292,7 +285292,15 @@ router6.post("/orders/:id/accept-delivery", requireAuth, async (req, res) => {
     });
     return;
   }
-  const [order] = await db.update(ordersTable).set({ driverId, status: "picked_up" }).where(eq(ordersTable.id, orderId)).returning();
+  const [order] = await db.update(ordersTable).set({ driverId, status: "picked_up" }).where(and(
+    eq(ordersTable.id, orderId),
+    eq(ordersTable.status, "ready"),
+    isNull(ordersTable.driverId)
+  )).returning();
+  if (!order) {
+    res.status(409).json({ error: "Order is no longer available for pickup" });
+    return;
+  }
   const orderWithItems = await getOrderWithItems(order.id);
   publish(`order:${orderId}`, "order_status", { orderId, status: "picked_up", driverName: driver.name, order: orderWithItems });
   publish(`restaurant:${order.restaurantId}`, "order_status", { orderId, status: "picked_up", driverName: driver.name });
