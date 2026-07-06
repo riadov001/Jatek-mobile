@@ -1,10 +1,10 @@
 ---
 name: Restaurant owner RBAC quirk
-description: requireRole("admin") does not match the "super_admin" role; use a literal "admin"-role account for restaurant admin actions.
+description: requireRole() now bypasses for super_admin; restaurant_owner is scoped to their own restaurant via ownerId checks.
 ---
 
-`requireRole(...roles)` in `artifacts/api-server/src/middlewares/auth.ts` only allows exact string matches against `user.role` (plus a special "other" role inheritance case). It does NOT treat `super_admin` as satisfying `requireRole("admin")`.
+`requireRole(...roles)` in `artifacts/api-server/src/middlewares/auth.ts` bypasses the check entirely when `user.role === "super_admin"` — super_admin always passes regardless of which roles are listed. This was previously NOT the case (a stale version of this note said `super_admin` failed `requireRole("admin")`); it was fixed because core seeded/admin accounts use `super_admin` and were being wrongly blocked from admin-only routes.
 
-**Why:** Core seeded accounts (`ensureCoreAccounts`) are created with role `super_admin`, so using that account to hit admin-only routes like `POST /restaurants` or `DELETE /restaurants/:id` fails with 403 "Forbidden: insufficient permissions" even though it's the top account.
+**Why:** Admin/super_admin should always have full CRUD everywhere. `restaurant_owner` accounts must stay scoped to only their own restaurant (via `ownerId` checks, e.g. in `restaurants.ts`/`assertOwnsRestaurant`) and must NOT be able to create new restaurants — that stays admin-only by design.
 
-**How to apply:** When you need to perform admin-only actions (e.g. creating a restaurant and assigning `ownerId`), register/use a user with the literal role `"admin"` (e.g. via `POST /api/auth/register` with `"role":"admin"`), not `super_admin`. `restaurant_owner` accounts already have correct scoping via `ownerId` checks in `restaurants.ts` — they can PATCH/read stats on their own restaurant but cannot create or delete restaurants (admin-only) by design.
+**How to apply:** When adding new admin-gated routes, use `requireRole("admin")` (or similar) freely — `super_admin` will pass automatically. For restaurant-scoped resources (menu items, product sizes/supplements, etc.), gate with an ownership check (`assertOwnsRestaurant`) that also allows admin/super_admin through, not a plain role check.

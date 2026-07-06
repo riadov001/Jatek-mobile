@@ -2,4 +2,4 @@
 - [DB Schema Changes](db-schema-pattern.md) — drizzle-kit push gets stuck on prompts; use direct SQL via pg client instead.
 - [Push Notifications Architecture](push-notifications.md) — Expo push token stored in users.expo_push_token; server uses expo-server-sdk.
 - [Live tracking scope](live-tracking-scope.md) — only drivers have lat/lng (no restaurant/dest coords); SSE channels have no per-channel ACL beyond requireAuth.
-- [Restaurant owner RBAC quirk](restaurant-owner-rbac.md) — `requireRole("admin")` rejects `super_admin`; use a literal admin-role account for admin-only restaurant routes.
+- [Restaurant owner RBAC quirk](restaurant-owner-rbac.md) — `requireRole()` now bypasses for `super_admin`; restaurant_owner stays scoped via ownerId checks, can't create new restaurants.
