@@ -53,7 +53,7 @@ router.get("/orders/active", async (req, res): Promise<void> => {
 });
 
 /** Orders that are "ready" — available for any driver to pick up */
-router.get("/orders/available", async (req, res): Promise<void> => {
+router.get("/orders/available", requireAuth, async (req: AuthedRequest, res): Promise<void> => {
   const orders = await db
     .select()
     .from(ordersTable)
@@ -506,11 +506,24 @@ router.post("/orders/:id/accept-delivery", requireAuth, async (req: AuthedReques
     return;
   }
 
+  // Atomic conditional update — only succeeds if the order is still "ready"
+  // and unassigned at the moment of the write. This closes the race where two
+  // drivers pass the earlier read-check simultaneously and both try to claim
+  // the same order; only one UPDATE will match the WHERE clause.
   const [order] = await db
     .update(ordersTable)
     .set({ driverId, status: "picked_up" })
-    .where(eq(ordersTable.id, orderId))
+    .where(and(
+      eq(ordersTable.id, orderId),
+      eq(ordersTable.status, "ready"),
+      isNull(ordersTable.driverId),
+    ))
     .returning();
+
+  if (!order) {
+    res.status(409).json({ error: "Order is no longer available for pickup" });
+    return;
+  }
 
   const orderWithItems = await getOrderWithItems(order.id);
 
