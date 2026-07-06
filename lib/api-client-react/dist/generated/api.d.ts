@@ -1,5 +1,5 @@
 import type { QueryKey, UseMutationOptions, UseMutationResult, UseQueryOptions, UseQueryResult } from "@tanstack/react-query";
-import type { AcceptDeliveryBody, Ad, AdBody, Address, AddressBody, AdminStats, AuthResponse, BackendDashboard, BackendMe, Category, CategoryBody, CategoryEntry, CategoryWithSubs, CompleteDriverProfileBody, CompleteRestaurantProfileBody, ConfirmDeliveryBody, CreateMenuItemBody, CreateOrderBody, CreateQuoteBody, CreateRestaurantBody, CreateReviewBody, CreateStaffBody, CreateSupportTicketBody, CreateTodoBody, DashboardTodo, Driver, DriverEarnings, DriverLocation, DriverLocationPublic, DriverLocationUpdateBody, ErrorResponse, Favorite, FavoriteBody, FavoriteWithRestaurant, ForgotPasswordBody, GetBackendDashboardParams, GetOrderInvoiceParams, GetOrderReceiptParams, GetQuotePdfParams, HealthStatus, ListAdsParams, ListBackendCustomersParams, ListBackendOrdersParams, ListBackendProductsParams, ListBackendReviewsParams, ListBackendShopsParams, ListDriversParams, ListMenuItemsParams, ListOrdersParams, ListQuotesParams, ListRestaurantsParams, ListReviewsParams, ListUsersParams, LoginBody, MenuItem, NotificationPrefs, Order, PasswordResetRequestResponse, PasswordResetResponse, PaymentMethod, PaymentMethodBody, Quote, RegisterBody, ResetPasswordBody, Restaurant, RestaurantStats, Review, RoleDef, SendOtpBody, SendOtpResponse, Short, ShortBody, SubscribeEventsParams, SuccessResponse, SupportTicket, ToggleBackendTodoBody, UpdateAddressBody, UpdateDriverBody, UpdateMenuItemBody, UpdateNameBody, UpdateNotificationPrefsBody, UpdateOrderStatusBody, UpdatePaymentMethodBody, UpdateQuoteBody, UpdateRestaurantBody, UpdateStaffBody, UpdateSupportTicketBody, UpdateUserBody, UpdateUserConsentsBody, UploadUrlRequest, UploadUrlResponse, User, UserConsents, UserConsentsWithVersions, UserDataExport, UserEnvelope, UserRewards, VerifyOtpBody } from "./api.schemas";
+import type { AcceptDeliveryBody, Ad, AdBody, Address, AddressBody, AdminStats, AuthResponse, BackendDashboard, BackendMe, Category, CategoryBody, CategoryEntry, CategoryWithSubs, CompleteDriverProfileBody, CompleteRestaurantProfileBody, ConfirmDeliveryBody, CreateMenuItemBody, CreateOrderBody, CreateProductSizeBody, CreateProductSupplementBody, CreateQuoteBody, CreateRestaurantBody, CreateReviewBody, CreateStaffBody, CreateSupportTicketBody, CreateTodoBody, DashboardTodo, Driver, DriverEarnings, DriverLocation, DriverLocationPublic, DriverLocationUpdateBody, ErrorResponse, Favorite, FavoriteBody, FavoriteWithRestaurant, ForgotPasswordBody, GetBackendDashboardParams, GetOrderInvoiceParams, GetOrderReceiptParams, GetQuotePdfParams, HealthStatus, ListAdsParams, ListBackendCustomersParams, ListBackendOrdersParams, ListBackendProductsParams, ListBackendReviewsParams, ListBackendShopsParams, ListDriversParams, ListMenuItemsParams, ListOrdersParams, ListQuotesParams, ListRestaurantsParams, ListReviewsParams, ListUsersParams, LoginBody, MenuItem, NotificationPrefs, Order, PasswordResetRequestResponse, PasswordResetResponse, PaymentMethod, PaymentMethodBody, ProductSize, ProductSupplement, Quote, RegisterBody, ResetPasswordBody, Restaurant, RestaurantStats, Review, RoleDef, SendOtpBody, SendOtpResponse, Short, ShortBody, SubscribeEventsParams, SuccessResponse, SupportTicket, ToggleBackendTodoBody, UpdateAddressBody, UpdateDriverBody, UpdateMenuItemBody, UpdateNameBody, UpdateNotificationPrefsBody, UpdateOrderStatusBody, UpdatePaymentMethodBody, UpdateProductSizeBody, UpdateProductSupplementBody, UpdateQuoteBody, UpdateRestaurantBody, UpdateStaffBody, UpdateSupportTicketBody, UpdateUserBody, UpdateUserConsentsBody, UploadUrlRequest, UploadUrlResponse, User, UserConsents, UserConsentsWithVersions, UserDataExport, UserEnvelope, UserRewards, VerifyOtpBody } from "./api.schemas";
 import { customFetch } from "../custom-fetch";
 import type { ErrorType, BodyType } from "../custom-fetch";
 type AwaitedInput<T> = PromiseLike<T> | T;
@@ -2228,6 +2228,234 @@ export declare const useCreateMenuItem: <TError = ErrorType<unknown>, TContext =
 }) => UseMutationResult<Awaited<ReturnType<typeof createMenuItem>>, TError, {
     restaurantId: number;
     data: BodyType<CreateMenuItemBody>;
+}, TContext>;
+/**
+ * @summary List size variants for a restaurant
+ */
+export declare const getListProductSizesUrl: (restaurantId: number) => string;
+export declare const listProductSizes: (restaurantId: number, options?: RequestInit) => Promise<ProductSize[]>;
+export declare const getListProductSizesQueryKey: (restaurantId: number) => readonly [`/api/restaurants/${number}/sizes`];
+export declare const getListProductSizesQueryOptions: <TData = Awaited<ReturnType<typeof listProductSizes>>, TError = ErrorType<unknown>>(restaurantId: number, options?: {
+    query?: UseQueryOptions<Awaited<ReturnType<typeof listProductSizes>>, TError, TData>;
+    request?: SecondParameter<typeof customFetch>;
+}) => UseQueryOptions<Awaited<ReturnType<typeof listProductSizes>>, TError, TData> & {
+    queryKey: QueryKey;
+};
+export type ListProductSizesQueryResult = NonNullable<Awaited<ReturnType<typeof listProductSizes>>>;
+export type ListProductSizesQueryError = ErrorType<unknown>;
+/**
+ * @summary List size variants for a restaurant
+ */
+export declare function useListProductSizes<TData = Awaited<ReturnType<typeof listProductSizes>>, TError = ErrorType<unknown>>(restaurantId: number, options?: {
+    query?: UseQueryOptions<Awaited<ReturnType<typeof listProductSizes>>, TError, TData>;
+    request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+};
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Create a size variant for a restaurant
+ */
+export declare const getCreateProductSizeUrl: (restaurantId: number) => string;
+export declare const createProductSize: (restaurantId: number, createProductSizeBody: CreateProductSizeBody, options?: RequestInit) => Promise<ProductSize>;
+export declare const getCreateProductSizeMutationOptions: <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+    mutation?: UseMutationOptions<Awaited<ReturnType<typeof createProductSize>>, TError, {
+        restaurantId: number;
+        data: BodyType<CreateProductSizeBody>;
+    }, TContext>;
+    request?: SecondParameter<typeof customFetch>;
+}) => UseMutationOptions<Awaited<ReturnType<typeof createProductSize>>, TError, {
+    restaurantId: number;
+    data: BodyType<CreateProductSizeBody>;
+}, TContext>;
+export type CreateProductSizeMutationResult = NonNullable<Awaited<ReturnType<typeof createProductSize>>>;
+export type CreateProductSizeMutationBody = BodyType<CreateProductSizeBody>;
+export type CreateProductSizeMutationError = ErrorType<unknown>;
+/**
+ * @summary Create a size variant for a restaurant
+ */
+export declare const useCreateProductSize: <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+    mutation?: UseMutationOptions<Awaited<ReturnType<typeof createProductSize>>, TError, {
+        restaurantId: number;
+        data: BodyType<CreateProductSizeBody>;
+    }, TContext>;
+    request?: SecondParameter<typeof customFetch>;
+}) => UseMutationResult<Awaited<ReturnType<typeof createProductSize>>, TError, {
+    restaurantId: number;
+    data: BodyType<CreateProductSizeBody>;
+}, TContext>;
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Update a size variant
+ */
+export declare const getUpdateProductSizeUrl: (id: number) => string;
+export declare const updateProductSize: (id: number, updateProductSizeBody: UpdateProductSizeBody, options?: RequestInit) => Promise<ProductSize>;
+export declare const getUpdateProductSizeMutationOptions: <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+    mutation?: UseMutationOptions<Awaited<ReturnType<typeof updateProductSize>>, TError, {
+        id: number;
+        data: BodyType<UpdateProductSizeBody>;
+    }, TContext>;
+    request?: SecondParameter<typeof customFetch>;
+}) => UseMutationOptions<Awaited<ReturnType<typeof updateProductSize>>, TError, {
+    id: number;
+    data: BodyType<UpdateProductSizeBody>;
+}, TContext>;
+export type UpdateProductSizeMutationResult = NonNullable<Awaited<ReturnType<typeof updateProductSize>>>;
+export type UpdateProductSizeMutationBody = BodyType<UpdateProductSizeBody>;
+export type UpdateProductSizeMutationError = ErrorType<unknown>;
+/**
+ * @summary Update a size variant
+ */
+export declare const useUpdateProductSize: <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+    mutation?: UseMutationOptions<Awaited<ReturnType<typeof updateProductSize>>, TError, {
+        id: number;
+        data: BodyType<UpdateProductSizeBody>;
+    }, TContext>;
+    request?: SecondParameter<typeof customFetch>;
+}) => UseMutationResult<Awaited<ReturnType<typeof updateProductSize>>, TError, {
+    id: number;
+    data: BodyType<UpdateProductSizeBody>;
+}, TContext>;
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Delete a size variant
+ */
+export declare const getDeleteProductSizeUrl: (id: number) => string;
+export declare const deleteProductSize: (id: number, options?: RequestInit) => Promise<void>;
+export declare const getDeleteProductSizeMutationOptions: <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+    mutation?: UseMutationOptions<Awaited<ReturnType<typeof deleteProductSize>>, TError, {
+        id: number;
+    }, TContext>;
+    request?: SecondParameter<typeof customFetch>;
+}) => UseMutationOptions<Awaited<ReturnType<typeof deleteProductSize>>, TError, {
+    id: number;
+}, TContext>;
+export type DeleteProductSizeMutationResult = NonNullable<Awaited<ReturnType<typeof deleteProductSize>>>;
+export type DeleteProductSizeMutationError = ErrorType<unknown>;
+/**
+ * @summary Delete a size variant
+ */
+export declare const useDeleteProductSize: <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+    mutation?: UseMutationOptions<Awaited<ReturnType<typeof deleteProductSize>>, TError, {
+        id: number;
+    }, TContext>;
+    request?: SecondParameter<typeof customFetch>;
+}) => UseMutationResult<Awaited<ReturnType<typeof deleteProductSize>>, TError, {
+    id: number;
+}, TContext>;
+/**
+ * @summary List supplements/add-ons for a restaurant
+ */
+export declare const getListProductSupplementsUrl: (restaurantId: number) => string;
+export declare const listProductSupplements: (restaurantId: number, options?: RequestInit) => Promise<ProductSupplement[]>;
+export declare const getListProductSupplementsQueryKey: (restaurantId: number) => readonly [`/api/restaurants/${number}/supplements`];
+export declare const getListProductSupplementsQueryOptions: <TData = Awaited<ReturnType<typeof listProductSupplements>>, TError = ErrorType<unknown>>(restaurantId: number, options?: {
+    query?: UseQueryOptions<Awaited<ReturnType<typeof listProductSupplements>>, TError, TData>;
+    request?: SecondParameter<typeof customFetch>;
+}) => UseQueryOptions<Awaited<ReturnType<typeof listProductSupplements>>, TError, TData> & {
+    queryKey: QueryKey;
+};
+export type ListProductSupplementsQueryResult = NonNullable<Awaited<ReturnType<typeof listProductSupplements>>>;
+export type ListProductSupplementsQueryError = ErrorType<unknown>;
+/**
+ * @summary List supplements/add-ons for a restaurant
+ */
+export declare function useListProductSupplements<TData = Awaited<ReturnType<typeof listProductSupplements>>, TError = ErrorType<unknown>>(restaurantId: number, options?: {
+    query?: UseQueryOptions<Awaited<ReturnType<typeof listProductSupplements>>, TError, TData>;
+    request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+};
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Create a supplement/add-on for a restaurant
+ */
+export declare const getCreateProductSupplementUrl: (restaurantId: number) => string;
+export declare const createProductSupplement: (restaurantId: number, createProductSupplementBody: CreateProductSupplementBody, options?: RequestInit) => Promise<ProductSupplement>;
+export declare const getCreateProductSupplementMutationOptions: <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+    mutation?: UseMutationOptions<Awaited<ReturnType<typeof createProductSupplement>>, TError, {
+        restaurantId: number;
+        data: BodyType<CreateProductSupplementBody>;
+    }, TContext>;
+    request?: SecondParameter<typeof customFetch>;
+}) => UseMutationOptions<Awaited<ReturnType<typeof createProductSupplement>>, TError, {
+    restaurantId: number;
+    data: BodyType<CreateProductSupplementBody>;
+}, TContext>;
+export type CreateProductSupplementMutationResult = NonNullable<Awaited<ReturnType<typeof createProductSupplement>>>;
+export type CreateProductSupplementMutationBody = BodyType<CreateProductSupplementBody>;
+export type CreateProductSupplementMutationError = ErrorType<unknown>;
+/**
+ * @summary Create a supplement/add-on for a restaurant
+ */
+export declare const useCreateProductSupplement: <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+    mutation?: UseMutationOptions<Awaited<ReturnType<typeof createProductSupplement>>, TError, {
+        restaurantId: number;
+        data: BodyType<CreateProductSupplementBody>;
+    }, TContext>;
+    request?: SecondParameter<typeof customFetch>;
+}) => UseMutationResult<Awaited<ReturnType<typeof createProductSupplement>>, TError, {
+    restaurantId: number;
+    data: BodyType<CreateProductSupplementBody>;
+}, TContext>;
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Update a supplement/add-on
+ */
+export declare const getUpdateProductSupplementUrl: (id: number) => string;
+export declare const updateProductSupplement: (id: number, updateProductSupplementBody: UpdateProductSupplementBody, options?: RequestInit) => Promise<ProductSupplement>;
+export declare const getUpdateProductSupplementMutationOptions: <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+    mutation?: UseMutationOptions<Awaited<ReturnType<typeof updateProductSupplement>>, TError, {
+        id: number;
+        data: BodyType<UpdateProductSupplementBody>;
+    }, TContext>;
+    request?: SecondParameter<typeof customFetch>;
+}) => UseMutationOptions<Awaited<ReturnType<typeof updateProductSupplement>>, TError, {
+    id: number;
+    data: BodyType<UpdateProductSupplementBody>;
+}, TContext>;
+export type UpdateProductSupplementMutationResult = NonNullable<Awaited<ReturnType<typeof updateProductSupplement>>>;
+export type UpdateProductSupplementMutationBody = BodyType<UpdateProductSupplementBody>;
+export type UpdateProductSupplementMutationError = ErrorType<unknown>;
+/**
+ * @summary Update a supplement/add-on
+ */
+export declare const useUpdateProductSupplement: <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+    mutation?: UseMutationOptions<Awaited<ReturnType<typeof updateProductSupplement>>, TError, {
+        id: number;
+        data: BodyType<UpdateProductSupplementBody>;
+    }, TContext>;
+    request?: SecondParameter<typeof customFetch>;
+}) => UseMutationResult<Awaited<ReturnType<typeof updateProductSupplement>>, TError, {
+    id: number;
+    data: BodyType<UpdateProductSupplementBody>;
+}, TContext>;
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Delete a supplement/add-on
+ */
+export declare const getDeleteProductSupplementUrl: (id: number) => string;
+export declare const deleteProductSupplement: (id: number, options?: RequestInit) => Promise<void>;
+export declare const getDeleteProductSupplementMutationOptions: <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+    mutation?: UseMutationOptions<Awaited<ReturnType<typeof deleteProductSupplement>>, TError, {
+        id: number;
+    }, TContext>;
+    request?: SecondParameter<typeof customFetch>;
+}) => UseMutationOptions<Awaited<ReturnType<typeof deleteProductSupplement>>, TError, {
+    id: number;
+}, TContext>;
+export type DeleteProductSupplementMutationResult = NonNullable<Awaited<ReturnType<typeof deleteProductSupplement>>>;
+export type DeleteProductSupplementMutationError = ErrorType<unknown>;
+/**
+ * @summary Delete a supplement/add-on
+ */
+export declare const useDeleteProductSupplement: <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+    mutation?: UseMutationOptions<Awaited<ReturnType<typeof deleteProductSupplement>>, TError, {
+        id: number;
+    }, TContext>;
+    request?: SecondParameter<typeof customFetch>;
+}) => UseMutationResult<Awaited<ReturnType<typeof deleteProductSupplement>>, TError, {
+    id: number;
 }, TContext>;
 /**
  * @summary Get featured/top restaurants

@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { db, usersTable, restaurantsTable, menuItemsTable, driversTable, reviewsTable } from "@workspace/db";
+import { db, usersTable, restaurantsTable, menuItemsTable, driversTable, reviewsTable, productSizesTable, productSupplementsTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
 
 export async function runSeedIfEmpty() {
@@ -95,7 +95,7 @@ async function seedAll() {
 
   const existingAdmin = await db.select().from(usersTable).where(eq(usersTable.email, "admin@jatek.ma")).limit(1);
 
-  let customerUser: any, ownerUser: any;
+  let customerUser: any, ownerUser: any, smashOwnerUser: any;
 
   if (existingAdmin.length === 0) {
     const users = await db.insert(usersTable).values([
@@ -104,9 +104,10 @@ async function seedAll() {
       { name: "Fatima Zahra", email: "owner@jatek.ma", password: hashedPassword, role: "restaurant_owner", phone: "+212661000003", loyaltyPoints: 0, isActive: true },
       { name: "Admin Jatek", email: "admin@jatek.ma", password: hashedPassword, role: "admin", phone: "+212661000004", loyaltyPoints: 0, isActive: true },
       { name: "Khalid Mansouri", email: "driver2@jatek.ma", password: hashedPassword, role: "driver", phone: "+212661000005", loyaltyPoints: 0, isActive: true },
+      { name: "Karim Smash", email: "smashburger@jatek.ma", password: hashedPassword, role: "restaurant_owner", phone: "+212661000006", loyaltyPoints: 0, isActive: true },
     ]).returning();
 
-    [customerUser, , ownerUser] = users;
+    [customerUser, , ownerUser, , , smashOwnerUser] = users;
 
     await db.insert(driversTable).values([
       { userId: users[1].id, name: users[1].name, phone: users[1].phone, isAvailable: true, totalDeliveries: 47, vehicleType: "Moto", rating: 4.8 },
@@ -116,9 +117,11 @@ async function seedAll() {
     const allUsers = await db.select().from(usersTable).limit(10);
     customerUser = allUsers.find(u => u.role === "customer");
     ownerUser = allUsers.find(u => u.role === "restaurant_owner");
+    smashOwnerUser = allUsers.find(u => u.email === "smashburger@jatek.ma");
   }
 
   const ownerId = ownerUser?.id || 1;
+  const smashOwnerId = smashOwnerUser?.id || ownerId;
 
   const restaurants = await db.insert(restaurantsTable).values([
     {
@@ -273,7 +276,74 @@ async function seedAll() {
       reviewCount: 112,
       isVerified: true,
     },
+    {
+      ownerId: smashOwnerId,
+      name: "Smashburger",
+      description: "Burgers smashed-to-order avec 100% boeuf Angus certifié. Frais, audacieux et irrésistible.",
+      address: "22 Boulevard Mohammed VI, Oujda",
+      phone: "+212536700009",
+      imageUrl: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&auto=format&fit=crop",
+      coverImageUrl: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200&auto=format&fit=crop",
+      logoUrl: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&h=200&auto=format&fit=crop&crop=center",
+      category: "Burgers",
+      isLocal: false,
+      isOpen: true,
+      deliveryTime: 25,
+      deliveryFee: 10,
+      minimumOrder: 50,
+      rating: 4.8,
+      reviewCount: 34,
+      isVerified: true,
+    },
   ]).returning();
+
+  const smashburger = restaurants[restaurants.length - 1];
+
+  const smashSizes = await db.insert(productSizesTable).values([
+    { restaurantId: smashburger.id, name: "Single", priceMultiplier: 1.0, sortOrder: 0 },
+    { restaurantId: smashburger.id, name: "Double", priceMultiplier: 1.8, sortOrder: 1 },
+    { restaurantId: smashburger.id, name: "Triple", priceMultiplier: 2.5, sortOrder: 2 },
+  ]).returning();
+
+  const smashSupplements = await db.insert(productSupplementsTable).values([
+    { restaurantId: smashburger.id, name: "Bacon", price: 2.49, sortOrder: 0 },
+    { restaurantId: smashburger.id, name: "Avocado", price: 1.99, sortOrder: 1 },
+    { restaurantId: smashburger.id, name: "Smash Sauce", price: 0.99, sortOrder: 2 },
+    { restaurantId: smashburger.id, name: "Jalapeño Crema", price: 1.49, sortOrder: 3 },
+    { restaurantId: smashburger.id, name: "Green Goddess", price: 1.29, sortOrder: 4 },
+    { restaurantId: smashburger.id, name: "American Cheese", price: 1.00, sortOrder: 5 },
+    { restaurantId: smashburger.id, name: "Pepper Jack", price: 1.20, sortOrder: 6 },
+    { restaurantId: smashburger.id, name: "Crispy Onions", price: 1.49, sortOrder: 7 },
+  ]).returning();
+
+  const smashSizeIds = smashSizes.map(s => s.id);
+  const smashSupplementIds = smashSupplements.map(s => s.id);
+
+  const smashburgerMenu = {
+    restaurantId: smashburger.id,
+    items: [
+      { name: "Classic Smash", description: "Steak haché smashé, cheddar fondant, oignons caramélisés, cornichons, sauce smash sur pain brioché.", price: 39.0, category: "Smashburgers", imageUrl: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop", isAvailable: true, isPopular: true, sizeIds: smashSizeIds, supplementIds: smashSupplementIds },
+      { name: "Bacon Stack Smash", description: "Double smash, bacon croustillant, cheddar, sauce smash, oignons croustillants.", price: 49.0, category: "Smashburgers", imageUrl: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&auto=format&fit=crop", isAvailable: true, isPopular: true, sizeIds: smashSizeIds, supplementIds: smashSupplementIds },
+      { name: "All-American Smash", description: "Smash beef, American cheese, laitue, tomate, oignon rouge, sauce burger maison.", price: 42.0, category: "Smashburgers", imageUrl: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&auto=format&fit=crop", isAvailable: true, isPopular: false, sizeIds: smashSizeIds, supplementIds: smashSupplementIds },
+      { name: "Double Classic Smash", description: "Deux steaks smashés, double cheddar, oignons caramélisés, sauce smash.", price: 55.0, category: "Smashburgers", imageUrl: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600&auto=format&fit=crop", isAvailable: true, isPopular: true, sizeIds: smashSizeIds, supplementIds: smashSupplementIds },
+      { name: "Chicken Smash", description: "Filet de poulet pané croustillant, laitue, tomate, sauce épicée sur pain brioché.", price: 40.0, category: "Chicken", imageUrl: "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=600&auto=format&fit=crop", isAvailable: true, isPopular: false, sizeIds: null, supplementIds: smashSupplementIds },
+      { name: "Truffle Mushroom Chicken", description: "Poulet grillé, champignons sautés à la truffe, fromage suisse, aïoli truffe.", price: 48.0, category: "Chicken", imageUrl: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&auto=format&fit=crop", isAvailable: true, isPopular: false, sizeIds: null, supplementIds: smashSupplementIds },
+      { name: "Green Goddess Bacon Stack", description: "Smash beef, bacon, sauce green goddess, laitue croquante, tomate.", price: 46.0, category: "Smashburgers", imageUrl: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop", isAvailable: true, isPopular: false, sizeIds: smashSizeIds, supplementIds: smashSupplementIds },
+      { name: "Jalapeño Crema Smash", description: "Smash beef épicé, jalapeños frais, crema piquante, pepper jack fondant.", price: 44.0, category: "Smashburgers", imageUrl: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&auto=format&fit=crop", isAvailable: true, isPopular: true, sizeIds: smashSizeIds, supplementIds: smashSupplementIds },
+      { name: "Mexicali Big Dog", description: "Hot-dog long, guacamole, pico de gallo, jalapeños, crema épicée.", price: 38.0, category: "Big Dogs", imageUrl: "https://images.unsplash.com/photo-1562802378-063ec186a863?w=600&auto=format&fit=crop", isAvailable: true, isPopular: false, sizeIds: null, supplementIds: smashSupplementIds },
+      { name: "Rosemary Smash Fries", description: "Frites croustillantes au romarin frais et sel de mer.", price: 22.0, category: "Sides", imageUrl: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&auto=format&fit=crop", isAvailable: true, isPopular: true, sizeIds: null, supplementIds: null },
+      { name: "Crispy Brussels Sprouts", description: "Choux de Bruxelles frits, glaçage balsamique, parmesan râpé.", price: 26.0, category: "Sides", imageUrl: "https://images.unsplash.com/photo-1633407979541-e11deb17b91c?w=600&auto=format&fit=crop", isAvailable: true, isPopular: false, sizeIds: null, supplementIds: null },
+      { name: "Hand-Spun Oreo Shake", description: "Milkshake vanille onctueux, morceaux d'Oreo, chantilly.", price: 32.0, category: "Shakes & Drinks", imageUrl: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&auto=format&fit=crop", isAvailable: true, isPopular: true, sizeIds: null, supplementIds: null },
+      { name: "Vanilla Milkshake", description: "Milkshake vanille classique, crème fouettée et cerise.", price: 28.0, category: "Shakes & Drinks", imageUrl: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&auto=format&fit=crop", isAvailable: true, isPopular: false, sizeIds: null, supplementIds: null },
+      { name: "Avocado Bacon Ranch Stack", description: "Smash beef, avocat frais, bacon, sauce ranch maison, cheddar.", price: 47.0, category: "Smashburgers", imageUrl: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&auto=format&fit=crop", isAvailable: true, isPopular: true, sizeIds: smashSizeIds, supplementIds: smashSupplementIds },
+      { name: "Black Bean Veggie Smash", description: "Galette de haricots noirs grillée, avocat, laitue, sauce chipotle.", price: 38.0, category: "Smashburgers", imageUrl: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600&auto=format&fit=crop", isAvailable: true, isPopular: false, sizeIds: smashSizeIds, supplementIds: smashSupplementIds },
+      { name: "BBQ Bacon Smash", description: "Smash beef, sauce BBQ fumée, bacon croustillant, oignons frits, cheddar.", price: 46.0, category: "Smashburgers", imageUrl: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop", isAvailable: true, isPopular: false, sizeIds: smashSizeIds, supplementIds: smashSupplementIds },
+      { name: "Kids Cheeseburger Meal", description: "Mini smashburger fromage, petites frites et boisson au choix.", price: 30.0, category: "Smashburgers", imageUrl: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&auto=format&fit=crop", isAvailable: true, isPopular: false, sizeIds: null, supplementIds: null },
+      { name: "Classic Grilled Chicken", description: "Poulet grillé mariné, laitue, tomate, sauce légère sur pain brioché.", price: 39.0, category: "Chicken", imageUrl: "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=600&auto=format&fit=crop", isAvailable: true, isPopular: false, sizeIds: null, supplementIds: smashSupplementIds },
+      { name: "Spicy Jalapeño Big Dog", description: "Hot-dog épicé, jalapeños, pepper jack fondu, oignons croustillants.", price: 36.0, category: "Big Dogs", imageUrl: "https://images.unsplash.com/photo-1562802378-063ec186a863?w=600&auto=format&fit=crop", isAvailable: true, isPopular: false, sizeIds: null, supplementIds: smashSupplementIds },
+      { name: "Strawberry Cheesecake Shake", description: "Milkshake fraise, morceaux de cheesecake, chantilly et coulis.", price: 34.0, category: "Shakes & Drinks", imageUrl: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&auto=format&fit=crop", isAvailable: true, isPopular: true, sizeIds: null, supplementIds: null },
+    ],
+  };
 
   const menuData = [
     {
@@ -352,6 +422,7 @@ async function seedAll() {
         { name: "Combo Burger Crispy", description: "Crispy chicken burger with fries and drink", price: 70, category: "Combos", imageUrl: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=400&auto=format&fit=crop", isAvailable: true },
       ]
     },
+    smashburgerMenu,
   ];
 
   for (const { restaurantId, items } of menuData) {

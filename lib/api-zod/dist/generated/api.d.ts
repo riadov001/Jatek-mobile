@@ -1601,6 +1601,8 @@ export declare const ListBackendProductsResponseItem: zod.ZodObject<{
     category: zod.ZodString;
     isAvailable: zod.ZodBoolean;
     isPopular: zod.ZodBoolean;
+    sizeIds: zod.ZodOptional<zod.ZodNullable<zod.ZodArray<zod.ZodNumber, "many">>>;
+    supplementIds: zod.ZodOptional<zod.ZodNullable<zod.ZodArray<zod.ZodNumber, "many">>>;
     createdAt: zod.ZodDate;
 }, "strip", zod.ZodTypeAny, {
     id: number;
@@ -1613,6 +1615,8 @@ export declare const ListBackendProductsResponseItem: zod.ZodObject<{
     isPopular: boolean;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
+    sizeIds?: number[] | null | undefined;
+    supplementIds?: number[] | null | undefined;
 }, {
     id: number;
     createdAt: Date;
@@ -1624,6 +1628,8 @@ export declare const ListBackendProductsResponseItem: zod.ZodObject<{
     isPopular: boolean;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
+    sizeIds?: number[] | null | undefined;
+    supplementIds?: number[] | null | undefined;
 }>;
 export declare const ListBackendProductsResponse: zod.ZodArray<zod.ZodObject<{
     id: zod.ZodNumber;
@@ -1635,6 +1641,8 @@ export declare const ListBackendProductsResponse: zod.ZodArray<zod.ZodObject<{
     category: zod.ZodString;
     isAvailable: zod.ZodBoolean;
     isPopular: zod.ZodBoolean;
+    sizeIds: zod.ZodOptional<zod.ZodNullable<zod.ZodArray<zod.ZodNumber, "many">>>;
+    supplementIds: zod.ZodOptional<zod.ZodNullable<zod.ZodArray<zod.ZodNumber, "many">>>;
     createdAt: zod.ZodDate;
 }, "strip", zod.ZodTypeAny, {
     id: number;
@@ -1647,6 +1655,8 @@ export declare const ListBackendProductsResponse: zod.ZodArray<zod.ZodObject<{
     isPopular: boolean;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
+    sizeIds?: number[] | null | undefined;
+    supplementIds?: number[] | null | undefined;
 }, {
     id: number;
     createdAt: Date;
@@ -1658,6 +1668,8 @@ export declare const ListBackendProductsResponse: zod.ZodArray<zod.ZodObject<{
     isPopular: boolean;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
+    sizeIds?: number[] | null | undefined;
+    supplementIds?: number[] | null | undefined;
 }>, "many">;
 /**
  * JWT required. Backend dashboard RBAC applies by staff role and scoped shop access.
@@ -4003,6 +4015,8 @@ export declare const GetMenuItemResponse: zod.ZodObject<{
     category: zod.ZodString;
     isAvailable: zod.ZodBoolean;
     isPopular: zod.ZodBoolean;
+    sizeIds: zod.ZodOptional<zod.ZodNullable<zod.ZodArray<zod.ZodNumber, "many">>>;
+    supplementIds: zod.ZodOptional<zod.ZodNullable<zod.ZodArray<zod.ZodNumber, "many">>>;
     createdAt: zod.ZodDate;
 }, "strip", zod.ZodTypeAny, {
     id: number;
@@ -4015,6 +4029,8 @@ export declare const GetMenuItemResponse: zod.ZodObject<{
     isPopular: boolean;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
+    sizeIds?: number[] | null | undefined;
+    supplementIds?: number[] | null | undefined;
 }, {
     id: number;
     createdAt: Date;
@@ -4026,6 +4042,8 @@ export declare const GetMenuItemResponse: zod.ZodObject<{
     isPopular: boolean;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
+    sizeIds?: number[] | null | undefined;
+    supplementIds?: number[] | null | undefined;
 }>;
 /**
  * RBAC: admin or owning restaurant_owner.
@@ -4046,6 +4064,8 @@ export declare const UpdateMenuItemBody: zod.ZodObject<{
     category: zod.ZodOptional<zod.ZodString>;
     isAvailable: zod.ZodOptional<zod.ZodBoolean>;
     isPopular: zod.ZodOptional<zod.ZodBoolean>;
+    sizeIds: zod.ZodOptional<zod.ZodArray<zod.ZodNumber, "many">>;
+    supplementIds: zod.ZodOptional<zod.ZodArray<zod.ZodNumber, "many">>;
 }, "strip", zod.ZodTypeAny, {
     name?: string | undefined;
     isAvailable?: boolean | undefined;
@@ -4054,6 +4074,8 @@ export declare const UpdateMenuItemBody: zod.ZodObject<{
     imageUrl?: string | undefined;
     category?: string | undefined;
     isPopular?: boolean | undefined;
+    sizeIds?: number[] | undefined;
+    supplementIds?: number[] | undefined;
 }, {
     name?: string | undefined;
     isAvailable?: boolean | undefined;
@@ -4062,6 +4084,8 @@ export declare const UpdateMenuItemBody: zod.ZodObject<{
     imageUrl?: string | undefined;
     category?: string | undefined;
     isPopular?: boolean | undefined;
+    sizeIds?: number[] | undefined;
+    supplementIds?: number[] | undefined;
 }>;
 export declare const UpdateMenuItemResponse: zod.ZodObject<{
     id: zod.ZodNumber;
@@ -4073,6 +4097,8 @@ export declare const UpdateMenuItemResponse: zod.ZodObject<{
     category: zod.ZodString;
     isAvailable: zod.ZodBoolean;
     isPopular: zod.ZodBoolean;
+    sizeIds: zod.ZodOptional<zod.ZodNullable<zod.ZodArray<zod.ZodNumber, "many">>>;
+    supplementIds: zod.ZodOptional<zod.ZodNullable<zod.ZodArray<zod.ZodNumber, "many">>>;
     createdAt: zod.ZodDate;
 }, "strip", zod.ZodTypeAny, {
     id: number;
@@ -4085,6 +4111,8 @@ export declare const UpdateMenuItemResponse: zod.ZodObject<{
     isPopular: boolean;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
+    sizeIds?: number[] | null | undefined;
+    supplementIds?: number[] | null | undefined;
 }, {
     id: number;
     createdAt: Date;
@@ -4096,6 +4124,8 @@ export declare const UpdateMenuItemResponse: zod.ZodObject<{
     isPopular: boolean;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
+    sizeIds?: number[] | null | undefined;
+    supplementIds?: number[] | null | undefined;
 }>;
 /**
  * RBAC: admin or owning restaurant_owner.
@@ -6495,6 +6525,8 @@ export declare const ListMenuItemsResponseItem: zod.ZodObject<{
     category: zod.ZodString;
     isAvailable: zod.ZodBoolean;
     isPopular: zod.ZodBoolean;
+    sizeIds: zod.ZodOptional<zod.ZodNullable<zod.ZodArray<zod.ZodNumber, "many">>>;
+    supplementIds: zod.ZodOptional<zod.ZodNullable<zod.ZodArray<zod.ZodNumber, "many">>>;
     createdAt: zod.ZodDate;
 }, "strip", zod.ZodTypeAny, {
     id: number;
@@ -6507,6 +6539,8 @@ export declare const ListMenuItemsResponseItem: zod.ZodObject<{
     isPopular: boolean;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
+    sizeIds?: number[] | null | undefined;
+    supplementIds?: number[] | null | undefined;
 }, {
     id: number;
     createdAt: Date;
@@ -6518,6 +6552,8 @@ export declare const ListMenuItemsResponseItem: zod.ZodObject<{
     isPopular: boolean;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
+    sizeIds?: number[] | null | undefined;
+    supplementIds?: number[] | null | undefined;
 }>;
 export declare const ListMenuItemsResponse: zod.ZodArray<zod.ZodObject<{
     id: zod.ZodNumber;
@@ -6529,6 +6565,8 @@ export declare const ListMenuItemsResponse: zod.ZodArray<zod.ZodObject<{
     category: zod.ZodString;
     isAvailable: zod.ZodBoolean;
     isPopular: zod.ZodBoolean;
+    sizeIds: zod.ZodOptional<zod.ZodNullable<zod.ZodArray<zod.ZodNumber, "many">>>;
+    supplementIds: zod.ZodOptional<zod.ZodNullable<zod.ZodArray<zod.ZodNumber, "many">>>;
     createdAt: zod.ZodDate;
 }, "strip", zod.ZodTypeAny, {
     id: number;
@@ -6541,6 +6579,8 @@ export declare const ListMenuItemsResponse: zod.ZodArray<zod.ZodObject<{
     isPopular: boolean;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
+    sizeIds?: number[] | null | undefined;
+    supplementIds?: number[] | null | undefined;
 }, {
     id: number;
     createdAt: Date;
@@ -6552,6 +6592,8 @@ export declare const ListMenuItemsResponse: zod.ZodArray<zod.ZodObject<{
     isPopular: boolean;
     description?: string | null | undefined;
     imageUrl?: string | null | undefined;
+    sizeIds?: number[] | null | undefined;
+    supplementIds?: number[] | null | undefined;
 }>, "many">;
 /**
  * RBAC: admin or owning restaurant_owner.
@@ -6572,6 +6614,8 @@ export declare const CreateMenuItemBody: zod.ZodObject<{
     category: zod.ZodString;
     isAvailable: zod.ZodOptional<zod.ZodBoolean>;
     isPopular: zod.ZodOptional<zod.ZodBoolean>;
+    sizeIds: zod.ZodOptional<zod.ZodArray<zod.ZodNumber, "many">>;
+    supplementIds: zod.ZodOptional<zod.ZodArray<zod.ZodNumber, "many">>;
 }, "strip", zod.ZodTypeAny, {
     name: string;
     price: number;
@@ -6580,6 +6624,8 @@ export declare const CreateMenuItemBody: zod.ZodObject<{
     description?: string | undefined;
     imageUrl?: string | undefined;
     isPopular?: boolean | undefined;
+    sizeIds?: number[] | undefined;
+    supplementIds?: number[] | undefined;
 }, {
     name: string;
     price: number;
@@ -6588,6 +6634,278 @@ export declare const CreateMenuItemBody: zod.ZodObject<{
     description?: string | undefined;
     imageUrl?: string | undefined;
     isPopular?: boolean | undefined;
+    sizeIds?: number[] | undefined;
+    supplementIds?: number[] | undefined;
+}>;
+/**
+ * @summary List size variants for a restaurant
+ */
+export declare const ListProductSizesParams: zod.ZodObject<{
+    restaurantId: zod.ZodNumber;
+}, "strip", zod.ZodTypeAny, {
+    restaurantId: number;
+}, {
+    restaurantId: number;
+}>;
+export declare const ListProductSizesResponseItem: zod.ZodObject<{
+    id: zod.ZodNumber;
+    restaurantId: zod.ZodNumber;
+    name: zod.ZodString;
+    priceMultiplier: zod.ZodNumber;
+    sortOrder: zod.ZodNumber;
+    createdAt: zod.ZodDate;
+}, "strip", zod.ZodTypeAny, {
+    id: number;
+    createdAt: Date;
+    restaurantId: number;
+    name: string;
+    sortOrder: number;
+    priceMultiplier: number;
+}, {
+    id: number;
+    createdAt: Date;
+    restaurantId: number;
+    name: string;
+    sortOrder: number;
+    priceMultiplier: number;
+}>;
+export declare const ListProductSizesResponse: zod.ZodArray<zod.ZodObject<{
+    id: zod.ZodNumber;
+    restaurantId: zod.ZodNumber;
+    name: zod.ZodString;
+    priceMultiplier: zod.ZodNumber;
+    sortOrder: zod.ZodNumber;
+    createdAt: zod.ZodDate;
+}, "strip", zod.ZodTypeAny, {
+    id: number;
+    createdAt: Date;
+    restaurantId: number;
+    name: string;
+    sortOrder: number;
+    priceMultiplier: number;
+}, {
+    id: number;
+    createdAt: Date;
+    restaurantId: number;
+    name: string;
+    sortOrder: number;
+    priceMultiplier: number;
+}>, "many">;
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Create a size variant for a restaurant
+ */
+export declare const CreateProductSizeParams: zod.ZodObject<{
+    restaurantId: zod.ZodNumber;
+}, "strip", zod.ZodTypeAny, {
+    restaurantId: number;
+}, {
+    restaurantId: number;
+}>;
+export declare const CreateProductSizeBody: zod.ZodObject<{
+    name: zod.ZodString;
+    priceMultiplier: zod.ZodNumber;
+    sortOrder: zod.ZodOptional<zod.ZodNumber>;
+}, "strip", zod.ZodTypeAny, {
+    name: string;
+    priceMultiplier: number;
+    sortOrder?: number | undefined;
+}, {
+    name: string;
+    priceMultiplier: number;
+    sortOrder?: number | undefined;
+}>;
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Update a size variant
+ */
+export declare const UpdateProductSizeParams: zod.ZodObject<{
+    id: zod.ZodNumber;
+}, "strip", zod.ZodTypeAny, {
+    id: number;
+}, {
+    id: number;
+}>;
+export declare const UpdateProductSizeBody: zod.ZodObject<{
+    name: zod.ZodOptional<zod.ZodString>;
+    priceMultiplier: zod.ZodOptional<zod.ZodNumber>;
+    sortOrder: zod.ZodOptional<zod.ZodNumber>;
+}, "strip", zod.ZodTypeAny, {
+    name?: string | undefined;
+    sortOrder?: number | undefined;
+    priceMultiplier?: number | undefined;
+}, {
+    name?: string | undefined;
+    sortOrder?: number | undefined;
+    priceMultiplier?: number | undefined;
+}>;
+export declare const UpdateProductSizeResponse: zod.ZodObject<{
+    id: zod.ZodNumber;
+    restaurantId: zod.ZodNumber;
+    name: zod.ZodString;
+    priceMultiplier: zod.ZodNumber;
+    sortOrder: zod.ZodNumber;
+    createdAt: zod.ZodDate;
+}, "strip", zod.ZodTypeAny, {
+    id: number;
+    createdAt: Date;
+    restaurantId: number;
+    name: string;
+    sortOrder: number;
+    priceMultiplier: number;
+}, {
+    id: number;
+    createdAt: Date;
+    restaurantId: number;
+    name: string;
+    sortOrder: number;
+    priceMultiplier: number;
+}>;
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Delete a size variant
+ */
+export declare const DeleteProductSizeParams: zod.ZodObject<{
+    id: zod.ZodNumber;
+}, "strip", zod.ZodTypeAny, {
+    id: number;
+}, {
+    id: number;
+}>;
+/**
+ * @summary List supplements/add-ons for a restaurant
+ */
+export declare const ListProductSupplementsParams: zod.ZodObject<{
+    restaurantId: zod.ZodNumber;
+}, "strip", zod.ZodTypeAny, {
+    restaurantId: number;
+}, {
+    restaurantId: number;
+}>;
+export declare const ListProductSupplementsResponseItem: zod.ZodObject<{
+    id: zod.ZodNumber;
+    restaurantId: zod.ZodNumber;
+    name: zod.ZodString;
+    price: zod.ZodNumber;
+    sortOrder: zod.ZodNumber;
+    createdAt: zod.ZodDate;
+}, "strip", zod.ZodTypeAny, {
+    id: number;
+    createdAt: Date;
+    restaurantId: number;
+    name: string;
+    sortOrder: number;
+    price: number;
+}, {
+    id: number;
+    createdAt: Date;
+    restaurantId: number;
+    name: string;
+    sortOrder: number;
+    price: number;
+}>;
+export declare const ListProductSupplementsResponse: zod.ZodArray<zod.ZodObject<{
+    id: zod.ZodNumber;
+    restaurantId: zod.ZodNumber;
+    name: zod.ZodString;
+    price: zod.ZodNumber;
+    sortOrder: zod.ZodNumber;
+    createdAt: zod.ZodDate;
+}, "strip", zod.ZodTypeAny, {
+    id: number;
+    createdAt: Date;
+    restaurantId: number;
+    name: string;
+    sortOrder: number;
+    price: number;
+}, {
+    id: number;
+    createdAt: Date;
+    restaurantId: number;
+    name: string;
+    sortOrder: number;
+    price: number;
+}>, "many">;
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Create a supplement/add-on for a restaurant
+ */
+export declare const CreateProductSupplementParams: zod.ZodObject<{
+    restaurantId: zod.ZodNumber;
+}, "strip", zod.ZodTypeAny, {
+    restaurantId: number;
+}, {
+    restaurantId: number;
+}>;
+export declare const CreateProductSupplementBody: zod.ZodObject<{
+    name: zod.ZodString;
+    price: zod.ZodNumber;
+    sortOrder: zod.ZodOptional<zod.ZodNumber>;
+}, "strip", zod.ZodTypeAny, {
+    name: string;
+    price: number;
+    sortOrder?: number | undefined;
+}, {
+    name: string;
+    price: number;
+    sortOrder?: number | undefined;
+}>;
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Update a supplement/add-on
+ */
+export declare const UpdateProductSupplementParams: zod.ZodObject<{
+    id: zod.ZodNumber;
+}, "strip", zod.ZodTypeAny, {
+    id: number;
+}, {
+    id: number;
+}>;
+export declare const UpdateProductSupplementBody: zod.ZodObject<{
+    name: zod.ZodOptional<zod.ZodString>;
+    price: zod.ZodOptional<zod.ZodNumber>;
+    sortOrder: zod.ZodOptional<zod.ZodNumber>;
+}, "strip", zod.ZodTypeAny, {
+    name?: string | undefined;
+    sortOrder?: number | undefined;
+    price?: number | undefined;
+}, {
+    name?: string | undefined;
+    sortOrder?: number | undefined;
+    price?: number | undefined;
+}>;
+export declare const UpdateProductSupplementResponse: zod.ZodObject<{
+    id: zod.ZodNumber;
+    restaurantId: zod.ZodNumber;
+    name: zod.ZodString;
+    price: zod.ZodNumber;
+    sortOrder: zod.ZodNumber;
+    createdAt: zod.ZodDate;
+}, "strip", zod.ZodTypeAny, {
+    id: number;
+    createdAt: Date;
+    restaurantId: number;
+    name: string;
+    sortOrder: number;
+    price: number;
+}, {
+    id: number;
+    createdAt: Date;
+    restaurantId: number;
+    name: string;
+    sortOrder: number;
+    price: number;
+}>;
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Delete a supplement/add-on
+ */
+export declare const DeleteProductSupplementParams: zod.ZodObject<{
+    id: zod.ZodNumber;
+}, "strip", zod.ZodTypeAny, {
+    id: number;
+}, {
+    id: number;
 }>;
 /**
  * @summary Get featured/top restaurants

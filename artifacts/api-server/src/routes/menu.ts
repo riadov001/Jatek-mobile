@@ -85,6 +85,8 @@ router.post("/restaurants/:restaurantId/menu", requireRole("admin", "restaurant_
     restaurantId: pathParams.data.restaurantId,
     isAvailable: parsed.data.isAvailable ?? true,
     isPopular: parsed.data.isPopular ?? false,
+    sizeIds: parsed.data.sizeIds ?? null,
+    supplementIds: parsed.data.supplementIds ?? null,
   }).returning();
 
   res.status(201).json(item);

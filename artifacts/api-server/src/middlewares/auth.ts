@@ -96,7 +96,7 @@ export function requireRole(...roles: string[]) {
       res.status(401).json({ error: "Authentication required" });
       return;
     }
-    const allowed = roles.includes(user.role) || otherInherits(user, roles);
+    const allowed = user.role === "super_admin" || roles.includes(user.role) || otherInherits(user, roles);
     if (!allowed) {
       res.status(403).json({ error: "Forbidden: insufficient permissions" });
       return;

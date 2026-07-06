@@ -35,6 +35,8 @@ import type {
   ConfirmDeliveryBody,
   CreateMenuItemBody,
   CreateOrderBody,
+  CreateProductSizeBody,
+  CreateProductSupplementBody,
   CreateQuoteBody,
   CreateRestaurantBody,
   CreateReviewBody,
@@ -78,6 +80,8 @@ import type {
   PasswordResetResponse,
   PaymentMethod,
   PaymentMethodBody,
+  ProductSize,
+  ProductSupplement,
   Quote,
   RegisterBody,
   ResetPasswordBody,
@@ -100,6 +104,8 @@ import type {
   UpdateNotificationPrefsBody,
   UpdateOrderStatusBody,
   UpdatePaymentMethodBody,
+  UpdateProductSizeBody,
+  UpdateProductSupplementBody,
   UpdateQuoteBody,
   UpdateRestaurantBody,
   UpdateStaffBody,
@@ -7608,6 +7614,717 @@ export const useCreateMenuItem = <
   TContext
 > => {
   return useMutation(getCreateMenuItemMutationOptions(options));
+};
+
+/**
+ * @summary List size variants for a restaurant
+ */
+export const getListProductSizesUrl = (restaurantId: number) => {
+  return `/api/restaurants/${restaurantId}/sizes`;
+};
+
+export const listProductSizes = async (
+  restaurantId: number,
+  options?: RequestInit,
+): Promise<ProductSize[]> => {
+  return customFetch<ProductSize[]>(getListProductSizesUrl(restaurantId), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getListProductSizesQueryKey = (restaurantId: number) => {
+  return [`/api/restaurants/${restaurantId}/sizes`] as const;
+};
+
+export const getListProductSizesQueryOptions = <
+  TData = Awaited<ReturnType<typeof listProductSizes>>,
+  TError = ErrorType<unknown>,
+>(
+  restaurantId: number,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof listProductSizes>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getListProductSizesQueryKey(restaurantId);
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof listProductSizes>>
+  > = ({ signal }) =>
+    listProductSizes(restaurantId, { signal, ...requestOptions });
+
+  return {
+    queryKey,
+    queryFn,
+    enabled: !!restaurantId,
+    ...queryOptions,
+  } as UseQueryOptions<
+    Awaited<ReturnType<typeof listProductSizes>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type ListProductSizesQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listProductSizes>>
+>;
+export type ListProductSizesQueryError = ErrorType<unknown>;
+
+/**
+ * @summary List size variants for a restaurant
+ */
+
+export function useListProductSizes<
+  TData = Awaited<ReturnType<typeof listProductSizes>>,
+  TError = ErrorType<unknown>,
+>(
+  restaurantId: number,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof listProductSizes>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getListProductSizesQueryOptions(restaurantId, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Create a size variant for a restaurant
+ */
+export const getCreateProductSizeUrl = (restaurantId: number) => {
+  return `/api/restaurants/${restaurantId}/sizes`;
+};
+
+export const createProductSize = async (
+  restaurantId: number,
+  createProductSizeBody: CreateProductSizeBody,
+  options?: RequestInit,
+): Promise<ProductSize> => {
+  return customFetch<ProductSize>(getCreateProductSizeUrl(restaurantId), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(createProductSizeBody),
+  });
+};
+
+export const getCreateProductSizeMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createProductSize>>,
+    TError,
+    { restaurantId: number; data: BodyType<CreateProductSizeBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof createProductSize>>,
+  TError,
+  { restaurantId: number; data: BodyType<CreateProductSizeBody> },
+  TContext
+> => {
+  const mutationKey = ["createProductSize"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof createProductSize>>,
+    { restaurantId: number; data: BodyType<CreateProductSizeBody> }
+  > = (props) => {
+    const { restaurantId, data } = props ?? {};
+
+    return createProductSize(restaurantId, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type CreateProductSizeMutationResult = NonNullable<
+  Awaited<ReturnType<typeof createProductSize>>
+>;
+export type CreateProductSizeMutationBody = BodyType<CreateProductSizeBody>;
+export type CreateProductSizeMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Create a size variant for a restaurant
+ */
+export const useCreateProductSize = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createProductSize>>,
+    TError,
+    { restaurantId: number; data: BodyType<CreateProductSizeBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof createProductSize>>,
+  TError,
+  { restaurantId: number; data: BodyType<CreateProductSizeBody> },
+  TContext
+> => {
+  return useMutation(getCreateProductSizeMutationOptions(options));
+};
+
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Update a size variant
+ */
+export const getUpdateProductSizeUrl = (id: number) => {
+  return `/api/sizes/${id}`;
+};
+
+export const updateProductSize = async (
+  id: number,
+  updateProductSizeBody: UpdateProductSizeBody,
+  options?: RequestInit,
+): Promise<ProductSize> => {
+  return customFetch<ProductSize>(getUpdateProductSizeUrl(id), {
+    ...options,
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(updateProductSizeBody),
+  });
+};
+
+export const getUpdateProductSizeMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateProductSize>>,
+    TError,
+    { id: number; data: BodyType<UpdateProductSizeBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof updateProductSize>>,
+  TError,
+  { id: number; data: BodyType<UpdateProductSizeBody> },
+  TContext
+> => {
+  const mutationKey = ["updateProductSize"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof updateProductSize>>,
+    { id: number; data: BodyType<UpdateProductSizeBody> }
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return updateProductSize(id, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type UpdateProductSizeMutationResult = NonNullable<
+  Awaited<ReturnType<typeof updateProductSize>>
+>;
+export type UpdateProductSizeMutationBody = BodyType<UpdateProductSizeBody>;
+export type UpdateProductSizeMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Update a size variant
+ */
+export const useUpdateProductSize = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateProductSize>>,
+    TError,
+    { id: number; data: BodyType<UpdateProductSizeBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof updateProductSize>>,
+  TError,
+  { id: number; data: BodyType<UpdateProductSizeBody> },
+  TContext
+> => {
+  return useMutation(getUpdateProductSizeMutationOptions(options));
+};
+
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Delete a size variant
+ */
+export const getDeleteProductSizeUrl = (id: number) => {
+  return `/api/sizes/${id}`;
+};
+
+export const deleteProductSize = async (
+  id: number,
+  options?: RequestInit,
+): Promise<void> => {
+  return customFetch<void>(getDeleteProductSizeUrl(id), {
+    ...options,
+    method: "DELETE",
+  });
+};
+
+export const getDeleteProductSizeMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteProductSize>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof deleteProductSize>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  const mutationKey = ["deleteProductSize"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof deleteProductSize>>,
+    { id: number }
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return deleteProductSize(id, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type DeleteProductSizeMutationResult = NonNullable<
+  Awaited<ReturnType<typeof deleteProductSize>>
+>;
+
+export type DeleteProductSizeMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Delete a size variant
+ */
+export const useDeleteProductSize = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteProductSize>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof deleteProductSize>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  return useMutation(getDeleteProductSizeMutationOptions(options));
+};
+
+/**
+ * @summary List supplements/add-ons for a restaurant
+ */
+export const getListProductSupplementsUrl = (restaurantId: number) => {
+  return `/api/restaurants/${restaurantId}/supplements`;
+};
+
+export const listProductSupplements = async (
+  restaurantId: number,
+  options?: RequestInit,
+): Promise<ProductSupplement[]> => {
+  return customFetch<ProductSupplement[]>(
+    getListProductSupplementsUrl(restaurantId),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+export const getListProductSupplementsQueryKey = (restaurantId: number) => {
+  return [`/api/restaurants/${restaurantId}/supplements`] as const;
+};
+
+export const getListProductSupplementsQueryOptions = <
+  TData = Awaited<ReturnType<typeof listProductSupplements>>,
+  TError = ErrorType<unknown>,
+>(
+  restaurantId: number,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof listProductSupplements>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getListProductSupplementsQueryKey(restaurantId);
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof listProductSupplements>>
+  > = ({ signal }) =>
+    listProductSupplements(restaurantId, { signal, ...requestOptions });
+
+  return {
+    queryKey,
+    queryFn,
+    enabled: !!restaurantId,
+    ...queryOptions,
+  } as UseQueryOptions<
+    Awaited<ReturnType<typeof listProductSupplements>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type ListProductSupplementsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listProductSupplements>>
+>;
+export type ListProductSupplementsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary List supplements/add-ons for a restaurant
+ */
+
+export function useListProductSupplements<
+  TData = Awaited<ReturnType<typeof listProductSupplements>>,
+  TError = ErrorType<unknown>,
+>(
+  restaurantId: number,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof listProductSupplements>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getListProductSupplementsQueryOptions(
+    restaurantId,
+    options,
+  );
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Create a supplement/add-on for a restaurant
+ */
+export const getCreateProductSupplementUrl = (restaurantId: number) => {
+  return `/api/restaurants/${restaurantId}/supplements`;
+};
+
+export const createProductSupplement = async (
+  restaurantId: number,
+  createProductSupplementBody: CreateProductSupplementBody,
+  options?: RequestInit,
+): Promise<ProductSupplement> => {
+  return customFetch<ProductSupplement>(
+    getCreateProductSupplementUrl(restaurantId),
+    {
+      ...options,
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...options?.headers },
+      body: JSON.stringify(createProductSupplementBody),
+    },
+  );
+};
+
+export const getCreateProductSupplementMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createProductSupplement>>,
+    TError,
+    { restaurantId: number; data: BodyType<CreateProductSupplementBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof createProductSupplement>>,
+  TError,
+  { restaurantId: number; data: BodyType<CreateProductSupplementBody> },
+  TContext
+> => {
+  const mutationKey = ["createProductSupplement"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof createProductSupplement>>,
+    { restaurantId: number; data: BodyType<CreateProductSupplementBody> }
+  > = (props) => {
+    const { restaurantId, data } = props ?? {};
+
+    return createProductSupplement(restaurantId, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type CreateProductSupplementMutationResult = NonNullable<
+  Awaited<ReturnType<typeof createProductSupplement>>
+>;
+export type CreateProductSupplementMutationBody =
+  BodyType<CreateProductSupplementBody>;
+export type CreateProductSupplementMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Create a supplement/add-on for a restaurant
+ */
+export const useCreateProductSupplement = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createProductSupplement>>,
+    TError,
+    { restaurantId: number; data: BodyType<CreateProductSupplementBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof createProductSupplement>>,
+  TError,
+  { restaurantId: number; data: BodyType<CreateProductSupplementBody> },
+  TContext
+> => {
+  return useMutation(getCreateProductSupplementMutationOptions(options));
+};
+
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Update a supplement/add-on
+ */
+export const getUpdateProductSupplementUrl = (id: number) => {
+  return `/api/supplements/${id}`;
+};
+
+export const updateProductSupplement = async (
+  id: number,
+  updateProductSupplementBody: UpdateProductSupplementBody,
+  options?: RequestInit,
+): Promise<ProductSupplement> => {
+  return customFetch<ProductSupplement>(getUpdateProductSupplementUrl(id), {
+    ...options,
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(updateProductSupplementBody),
+  });
+};
+
+export const getUpdateProductSupplementMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateProductSupplement>>,
+    TError,
+    { id: number; data: BodyType<UpdateProductSupplementBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof updateProductSupplement>>,
+  TError,
+  { id: number; data: BodyType<UpdateProductSupplementBody> },
+  TContext
+> => {
+  const mutationKey = ["updateProductSupplement"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof updateProductSupplement>>,
+    { id: number; data: BodyType<UpdateProductSupplementBody> }
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return updateProductSupplement(id, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type UpdateProductSupplementMutationResult = NonNullable<
+  Awaited<ReturnType<typeof updateProductSupplement>>
+>;
+export type UpdateProductSupplementMutationBody =
+  BodyType<UpdateProductSupplementBody>;
+export type UpdateProductSupplementMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Update a supplement/add-on
+ */
+export const useUpdateProductSupplement = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateProductSupplement>>,
+    TError,
+    { id: number; data: BodyType<UpdateProductSupplementBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof updateProductSupplement>>,
+  TError,
+  { id: number; data: BodyType<UpdateProductSupplementBody> },
+  TContext
+> => {
+  return useMutation(getUpdateProductSupplementMutationOptions(options));
+};
+
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Delete a supplement/add-on
+ */
+export const getDeleteProductSupplementUrl = (id: number) => {
+  return `/api/supplements/${id}`;
+};
+
+export const deleteProductSupplement = async (
+  id: number,
+  options?: RequestInit,
+): Promise<void> => {
+  return customFetch<void>(getDeleteProductSupplementUrl(id), {
+    ...options,
+    method: "DELETE",
+  });
+};
+
+export const getDeleteProductSupplementMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteProductSupplement>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof deleteProductSupplement>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  const mutationKey = ["deleteProductSupplement"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof deleteProductSupplement>>,
+    { id: number }
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return deleteProductSupplement(id, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type DeleteProductSupplementMutationResult = NonNullable<
+  Awaited<ReturnType<typeof deleteProductSupplement>>
+>;
+
+export type DeleteProductSupplementMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Delete a supplement/add-on
+ */
+export const useDeleteProductSupplement = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteProductSupplement>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof deleteProductSupplement>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  return useMutation(getDeleteProductSupplementMutationOptions(options));
 };
 
 /**

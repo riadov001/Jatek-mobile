@@ -2604,6 +2604,192 @@ paths:
               schema:
                 $ref: "#/components/schemas/MenuItem"
       description: "RBAC: admin or owning restaurant_owner."
+  /restaurants/{restaurantId}/sizes:
+    get:
+      operationId: listProductSizes
+      tags:
+        - menu
+      summary: List size variants for a restaurant
+      parameters:
+        - name: restaurantId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Sizes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductSize"
+    post:
+      operationId: createProductSize
+      tags:
+        - menu
+      summary: Create a size variant for a restaurant
+      parameters:
+        - name: restaurantId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProductSizeBody"
+      responses:
+        "201":
+          description: Size created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductSize"
+      security:
+        - bearerAuth: []
+      description: "RBAC: admin or owning restaurant_owner."
+  /sizes/{id}:
+    patch:
+      operationId: updateProductSize
+      tags:
+        - menu
+      summary: Update a size variant
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProductSizeBody"
+      responses:
+        "200":
+          description: Size updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductSize"
+      security:
+        - bearerAuth: []
+      description: "RBAC: admin or owning restaurant_owner."
+    delete:
+      operationId: deleteProductSize
+      tags:
+        - menu
+      summary: Delete a size variant
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+      security:
+        - bearerAuth: []
+      description: "RBAC: admin or owning restaurant_owner."
+  /restaurants/{restaurantId}/supplements:
+    get:
+      operationId: listProductSupplements
+      tags:
+        - menu
+      summary: List supplements/add-ons for a restaurant
+      parameters:
+        - name: restaurantId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Supplements
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductSupplement"
+    post:
+      operationId: createProductSupplement
+      tags:
+        - menu
+      summary: Create a supplement/add-on for a restaurant
+      parameters:
+        - name: restaurantId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProductSupplementBody"
+      responses:
+        "201":
+          description: Supplement created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductSupplement"
+      security:
+        - bearerAuth: []
+      description: "RBAC: admin or owning restaurant_owner."
+  /supplements/{id}:
+    patch:
+      operationId: updateProductSupplement
+      tags:
+        - menu
+      summary: Update a supplement/add-on
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProductSupplementBody"
+      responses:
+        "200":
+          description: Supplement updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductSupplement"
+      security:
+        - bearerAuth: []
+      description: "RBAC: admin or owning restaurant_owner."
+    delete:
+      operationId: deleteProductSupplement
+      tags:
+        - menu
+      summary: Delete a supplement/add-on
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+      security:
+        - bearerAuth: []
+      description: "RBAC: admin or owning restaurant_owner."
   /restaurants/featured:
     get:
       operationId: getFeaturedRestaurants
@@ -3677,6 +3863,18 @@ components:
           type: boolean
         isPopular:
           type: boolean
+        sizeIds:
+          type:
+            - array
+            - "null"
+          items:
+            type: integer
+        supplementIds:
+          type:
+            - array
+            - "null"
+          items:
+            type: integer
         createdAt:
           type: string
           format: date-time
@@ -3706,6 +3904,14 @@ components:
           type: boolean
         isPopular:
           type: boolean
+        sizeIds:
+          type: array
+          items:
+            type: integer
+        supplementIds:
+          type: array
+          items:
+            type: integer
       required:
         - name
         - price
@@ -3727,6 +3933,102 @@ components:
           type: boolean
         isPopular:
           type: boolean
+        sizeIds:
+          type: array
+          items:
+            type: integer
+        supplementIds:
+          type: array
+          items:
+            type: integer
+    ProductSize:
+      type: object
+      properties:
+        id:
+          type: integer
+        restaurantId:
+          type: integer
+        name:
+          type: string
+        priceMultiplier:
+          type: number
+        sortOrder:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - restaurantId
+        - name
+        - priceMultiplier
+        - sortOrder
+        - createdAt
+    CreateProductSizeBody:
+      type: object
+      properties:
+        name:
+          type: string
+        priceMultiplier:
+          type: number
+        sortOrder:
+          type: integer
+      required:
+        - name
+        - priceMultiplier
+    UpdateProductSizeBody:
+      type: object
+      properties:
+        name:
+          type: string
+        priceMultiplier:
+          type: number
+        sortOrder:
+          type: integer
+    ProductSupplement:
+      type: object
+      properties:
+        id:
+          type: integer
+        restaurantId:
+          type: integer
+        name:
+          type: string
+        price:
+          type: number
+        sortOrder:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - restaurantId
+        - name
+        - price
+        - sortOrder
+        - createdAt
+    CreateProductSupplementBody:
+      type: object
+      properties:
+        name:
+          type: string
+        price:
+          type: number
+        sortOrder:
+          type: integer
+      required:
+        - name
+        - price
+    UpdateProductSupplementBody:
+      type: object
+      properties:
+        name:
+          type: string
+        price:
+          type: number
+        sortOrder:
+          type: integer
     OrderItem:
       type: object
       properties:

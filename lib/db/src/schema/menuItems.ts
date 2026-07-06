@@ -20,6 +20,10 @@ export const menuItemsTable = pgTable("menu_items", {
   prepTimeMinutes: integer("prep_time_minutes"),
   /** Calories (kcal) */
   calories: integer("calories"),
+  /** IDs of product_sizes rows available for this item (e.g. Single/Double/Triple). */
+  sizeIds: integer("size_ids").array(),
+  /** IDs of product_supplements rows available for this item (e.g. Bacon, Avocado). */
+  supplementIds: integer("supplement_ids").array(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()),
 });

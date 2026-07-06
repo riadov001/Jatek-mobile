@@ -542,6 +542,8 @@ export const ListBackendProductsResponseItem = zod.object({
   category: zod.string(),
   isAvailable: zod.boolean(),
   isPopular: zod.boolean(),
+  sizeIds: zod.array(zod.number()).nullish(),
+  supplementIds: zod.array(zod.number()).nullish(),
   createdAt: zod.coerce.date(),
 });
 export const ListBackendProductsResponse = zod.array(
@@ -1313,6 +1315,8 @@ export const GetMenuItemResponse = zod.object({
   category: zod.string(),
   isAvailable: zod.boolean(),
   isPopular: zod.boolean(),
+  sizeIds: zod.array(zod.number()).nullish(),
+  supplementIds: zod.array(zod.number()).nullish(),
   createdAt: zod.coerce.date(),
 });
 
@@ -1332,6 +1336,8 @@ export const UpdateMenuItemBody = zod.object({
   category: zod.string().optional(),
   isAvailable: zod.boolean().optional(),
   isPopular: zod.boolean().optional(),
+  sizeIds: zod.array(zod.number()).optional(),
+  supplementIds: zod.array(zod.number()).optional(),
 });
 
 export const UpdateMenuItemResponse = zod.object({
@@ -1344,6 +1350,8 @@ export const UpdateMenuItemResponse = zod.object({
   category: zod.string(),
   isAvailable: zod.boolean(),
   isPopular: zod.boolean(),
+  sizeIds: zod.array(zod.number()).nullish(),
+  supplementIds: zod.array(zod.number()).nullish(),
   createdAt: zod.coerce.date(),
 });
 
@@ -2254,6 +2262,8 @@ export const ListMenuItemsResponseItem = zod.object({
   category: zod.string(),
   isAvailable: zod.boolean(),
   isPopular: zod.boolean(),
+  sizeIds: zod.array(zod.number()).nullish(),
+  supplementIds: zod.array(zod.number()).nullish(),
   createdAt: zod.coerce.date(),
 });
 export const ListMenuItemsResponse = zod.array(ListMenuItemsResponseItem);
@@ -2274,6 +2284,134 @@ export const CreateMenuItemBody = zod.object({
   category: zod.string(),
   isAvailable: zod.boolean().optional(),
   isPopular: zod.boolean().optional(),
+  sizeIds: zod.array(zod.number()).optional(),
+  supplementIds: zod.array(zod.number()).optional(),
+});
+
+/**
+ * @summary List size variants for a restaurant
+ */
+export const ListProductSizesParams = zod.object({
+  restaurantId: zod.coerce.number(),
+});
+
+export const ListProductSizesResponseItem = zod.object({
+  id: zod.number(),
+  restaurantId: zod.number(),
+  name: zod.string(),
+  priceMultiplier: zod.number(),
+  sortOrder: zod.number(),
+  createdAt: zod.coerce.date(),
+});
+export const ListProductSizesResponse = zod.array(ListProductSizesResponseItem);
+
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Create a size variant for a restaurant
+ */
+export const CreateProductSizeParams = zod.object({
+  restaurantId: zod.coerce.number(),
+});
+
+export const CreateProductSizeBody = zod.object({
+  name: zod.string(),
+  priceMultiplier: zod.number(),
+  sortOrder: zod.number().optional(),
+});
+
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Update a size variant
+ */
+export const UpdateProductSizeParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateProductSizeBody = zod.object({
+  name: zod.string().optional(),
+  priceMultiplier: zod.number().optional(),
+  sortOrder: zod.number().optional(),
+});
+
+export const UpdateProductSizeResponse = zod.object({
+  id: zod.number(),
+  restaurantId: zod.number(),
+  name: zod.string(),
+  priceMultiplier: zod.number(),
+  sortOrder: zod.number(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Delete a size variant
+ */
+export const DeleteProductSizeParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary List supplements/add-ons for a restaurant
+ */
+export const ListProductSupplementsParams = zod.object({
+  restaurantId: zod.coerce.number(),
+});
+
+export const ListProductSupplementsResponseItem = zod.object({
+  id: zod.number(),
+  restaurantId: zod.number(),
+  name: zod.string(),
+  price: zod.number(),
+  sortOrder: zod.number(),
+  createdAt: zod.coerce.date(),
+});
+export const ListProductSupplementsResponse = zod.array(
+  ListProductSupplementsResponseItem,
+);
+
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Create a supplement/add-on for a restaurant
+ */
+export const CreateProductSupplementParams = zod.object({
+  restaurantId: zod.coerce.number(),
+});
+
+export const CreateProductSupplementBody = zod.object({
+  name: zod.string(),
+  price: zod.number(),
+  sortOrder: zod.number().optional(),
+});
+
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Update a supplement/add-on
+ */
+export const UpdateProductSupplementParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateProductSupplementBody = zod.object({
+  name: zod.string().optional(),
+  price: zod.number().optional(),
+  sortOrder: zod.number().optional(),
+});
+
+export const UpdateProductSupplementResponse = zod.object({
+  id: zod.number(),
+  restaurantId: zod.number(),
+  name: zod.string(),
+  price: zod.number(),
+  sortOrder: zod.number(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * RBAC: admin or owning restaurant_owner.
+ * @summary Delete a supplement/add-on
+ */
+export const DeleteProductSupplementParams = zod.object({
+  id: zod.coerce.number(),
 });
 
 /**

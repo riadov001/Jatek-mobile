@@ -250,6 +250,92 @@ export declare const menuItemsTable: import("drizzle-orm/pg-core").PgTableWithCo
             identity: undefined;
             generated: undefined;
         }, {}, {}>;
+        sizeIds: import("drizzle-orm/pg-core").PgColumn<{
+            name: "size_ids";
+            tableName: "menu_items";
+            dataType: "array";
+            columnType: "PgArray";
+            data: number[];
+            driverParam: string | (string | number)[];
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: import("drizzle-orm").Column<{
+                name: "size_ids";
+                tableName: "menu_items";
+                dataType: "number";
+                columnType: "PgInteger";
+                data: number;
+                driverParam: string | number;
+                notNull: false;
+                hasDefault: false;
+                isPrimaryKey: false;
+                isAutoincrement: false;
+                hasRuntimeDefault: false;
+                enumValues: undefined;
+                baseColumn: never;
+                identity: undefined;
+                generated: undefined;
+            }, {}, {}>;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {
+            baseBuilder: import("drizzle-orm/pg-core").PgColumnBuilder<{
+                name: "size_ids";
+                dataType: "number";
+                columnType: "PgInteger";
+                data: number;
+                driverParam: number | string;
+                enumValues: undefined;
+            }, {}, {}, import("drizzle-orm").ColumnBuilderExtraConfig>;
+            size: undefined;
+        }>;
+        supplementIds: import("drizzle-orm/pg-core").PgColumn<{
+            name: "supplement_ids";
+            tableName: "menu_items";
+            dataType: "array";
+            columnType: "PgArray";
+            data: number[];
+            driverParam: string | (string | number)[];
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: import("drizzle-orm").Column<{
+                name: "supplement_ids";
+                tableName: "menu_items";
+                dataType: "number";
+                columnType: "PgInteger";
+                data: number;
+                driverParam: string | number;
+                notNull: false;
+                hasDefault: false;
+                isPrimaryKey: false;
+                isAutoincrement: false;
+                hasRuntimeDefault: false;
+                enumValues: undefined;
+                baseColumn: never;
+                identity: undefined;
+                generated: undefined;
+            }, {}, {}>;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {
+            baseBuilder: import("drizzle-orm/pg-core").PgColumnBuilder<{
+                name: "supplement_ids";
+                dataType: "number";
+                columnType: "PgInteger";
+                data: number;
+                driverParam: number | string;
+                enumValues: undefined;
+            }, {}, {}, import("drizzle-orm").ColumnBuilderExtraConfig>;
+            size: undefined;
+        }>;
         createdAt: import("drizzle-orm/pg-core").PgColumn<{
             name: "created_at";
             tableName: "menu_items";
@@ -288,8 +374,8 @@ export declare const menuItemsTable: import("drizzle-orm/pg-core").PgTableWithCo
     dialect: "pg";
 }>;
 export declare const insertMenuItemSchema: z.ZodObject<{
-    name: z.ZodString;
     restaurantId: z.ZodInt;
+    name: z.ZodString;
     description: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     price: z.ZodNumber;
     imageUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -300,6 +386,8 @@ export declare const insertMenuItemSchema: z.ZodObject<{
     allergens: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     prepTimeMinutes: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     calories: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    sizeIds: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodInt>>>;
+    supplementIds: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodInt>>>;
 }, {
     out: {};
     in: {};

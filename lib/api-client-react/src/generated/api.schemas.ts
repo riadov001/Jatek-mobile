@@ -207,6 +207,10 @@ export interface MenuItem {
   category: string;
   isAvailable: boolean;
   isPopular: boolean;
+  /** @nullable */
+  sizeIds?: number[] | null;
+  /** @nullable */
+  supplementIds?: number[] | null;
   createdAt: string;
 }
 
@@ -218,6 +222,8 @@ export interface CreateMenuItemBody {
   category: string;
   isAvailable?: boolean;
   isPopular?: boolean;
+  sizeIds?: number[];
+  supplementIds?: number[];
 }
 
 export interface UpdateMenuItemBody {
@@ -228,6 +234,50 @@ export interface UpdateMenuItemBody {
   category?: string;
   isAvailable?: boolean;
   isPopular?: boolean;
+  sizeIds?: number[];
+  supplementIds?: number[];
+}
+
+export interface ProductSize {
+  id: number;
+  restaurantId: number;
+  name: string;
+  priceMultiplier: number;
+  sortOrder: number;
+  createdAt: string;
+}
+
+export interface CreateProductSizeBody {
+  name: string;
+  priceMultiplier: number;
+  sortOrder?: number;
+}
+
+export interface UpdateProductSizeBody {
+  name?: string;
+  priceMultiplier?: number;
+  sortOrder?: number;
+}
+
+export interface ProductSupplement {
+  id: number;
+  restaurantId: number;
+  name: string;
+  price: number;
+  sortOrder: number;
+  createdAt: string;
+}
+
+export interface CreateProductSupplementBody {
+  name: string;
+  price: number;
+  sortOrder?: number;
+}
+
+export interface UpdateProductSupplementBody {
+  name?: string;
+  price?: number;
+  sortOrder?: number;
 }
 
 export interface OrderItem {
