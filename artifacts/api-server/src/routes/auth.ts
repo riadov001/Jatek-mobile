@@ -248,6 +248,22 @@ router.post("/auth/verify-otp", async (req, res): Promise<void> => {
     const userName = name?.trim() || `User ${normalizedPhone.slice(-4)}`;
     const userRole = role || "customer";
     const placeholderEmail = `sms_${normalizedPhone.replace(/[^0-9]/g, "")}@jatek.local`;
+
+    // Guard against the (rare) collision where a manually-registered user chose
+    // an email matching the synthetic placeholder format. Without this check, the
+    // DB unique constraint on email would produce an unhandled 500.
+    const [emailConflict] = await db
+      .select({ id: usersTable.id })
+      .from(usersTable)
+      .where(eq(usersTable.email, placeholderEmail))
+      .limit(1);
+    if (emailConflict) {
+      res.status(409).json({
+        error: "Un compte avec cet email est déjà associé à un autre numéro. Contactez le support.",
+      });
+      return;
+    }
+
     const dummyPassword = await bcrypt.hash(Math.random().toString(36), 10);
 
     const [newUser] = await db.insert(usersTable).values({

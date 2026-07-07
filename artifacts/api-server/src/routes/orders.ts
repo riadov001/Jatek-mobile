@@ -17,6 +17,7 @@ import {
 } from "@workspace/db";
 import { eq, and, inArray, isNull } from "drizzle-orm";
 import { requireAuth, attachAuth, type AuthedRequest } from "../middlewares/auth";
+import { logger } from "../lib/logger";
 import {
   CreateOrderBody,
   GetOrderParams,
@@ -432,10 +433,23 @@ router.get("/orders/:id/tracking", attachAuth, async (req: AuthedRequest, res): 
   const [order] = await db.select().from(ordersTable).where(eq(ordersTable.id, id)).limit(1);
   if (!order) { res.status(404).json({ error: "Order not found" }); return; }
 
-  // Public tracking snapshot — usable from a deep link without auth (a la
-  // Glovo/Uber Eats) so customers and restaurant staff can see live progress
-  // without logging in. attachAuth only provides identity if the caller has
-  // a session, but the snapshot itself is intentionally accessible anon.
+  // Order status and delivery address are intentionally public (deep-link UX,
+  // similar to Glovo/Uber Eats). However, the driver's live GPS coordinates,
+  // name, and ETA are sensitive — scoped to the customer who placed the order,
+  // the restaurant owner, or an admin/super_admin. Anonymous or unrelated
+  // authenticated callers receive null for those fields.
+  const isCustomer = req.userId != null && req.userId === order.userId;
+  const isAdmin = req.userRole === "admin" || req.userRole === "super_admin";
+  let isRestaurantOwner = false;
+  if (!isCustomer && !isAdmin && req.userId != null) {
+    const [rest] = await db
+      .select({ ownerId: restaurantsTable.ownerId })
+      .from(restaurantsTable)
+      .where(eq(restaurantsTable.id, order.restaurantId))
+      .limit(1);
+    isRestaurantOwner = rest?.ownerId === req.userId;
+  }
+  const canSeeDriverLocation = isCustomer || isAdmin || isRestaurantOwner;
 
   const driver = order.driverId
     ? (await db.select().from(driversTable).where(eq(driversTable.id, order.driverId)).limit(1))[0]
@@ -453,12 +467,12 @@ router.get("/orders/:id/tracking", attachAuth, async (req: AuthedRequest, res): 
     orderId: order.id,
     status: order.status,
     driverId: order.driverId,
-    driverName: driver?.name ?? null,
-    driverLat,
-    driverLng,
-    driverLastSeen,
+    driverName: canSeeDriverLocation ? (driver?.name ?? null) : null,
+    driverLat: canSeeDriverLocation ? driverLat : null,
+    driverLng: canSeeDriverLocation ? driverLng : null,
+    driverLastSeen: canSeeDriverLocation ? driverLastSeen : null,
     driverIsOnline: isOnline,
-    eta: live?.eta ?? null,
+    eta: canSeeDriverLocation ? (live?.eta ?? null) : null,
     deliveryAddress: order.deliveryAddress,
     updatedAt: order.updatedAt instanceof Date ? order.updatedAt.toISOString() : order.updatedAt,
   });

@@ -2,6 +2,7 @@ import { Router, type IRouter } from "express";
 import { db, menuItemsTable, restaurantsTable } from "@workspace/db";
 import { eq, and } from "drizzle-orm";
 import { requireRole, type AuthedRequest } from "../middlewares/auth";
+import { logger } from "../lib/logger";
 import {
   CreateMenuItemBody,
   CreateMenuItemParams,
@@ -80,14 +81,20 @@ router.post("/restaurants/:restaurantId/menu", requireRole("admin", "restaurant_
     }
   }
 
-  const [item] = await db.insert(menuItemsTable).values({
-    ...parsed.data,
-    restaurantId: pathParams.data.restaurantId,
-    isAvailable: parsed.data.isAvailable ?? true,
-    isPopular: parsed.data.isPopular ?? false,
-    sizeIds: parsed.data.sizeIds ?? null,
-    supplementIds: parsed.data.supplementIds ?? null,
-  }).returning();
+  let item: typeof menuItemsTable.$inferSelect;
+  try {
+    [item] = await db.insert(menuItemsTable).values({
+      ...parsed.data,
+      restaurantId: pathParams.data.restaurantId,
+      isAvailable: parsed.data.isAvailable ?? true,
+      isPopular: parsed.data.isPopular ?? false,
+      sizeIds: parsed.data.sizeIds ?? null,
+      supplementIds: parsed.data.supplementIds ?? null,
+    }).returning();
+  } catch (err) {
+    logger.error({ err, restaurantId: pathParams.data.restaurantId, operation: "insert-menu-item" }, "Failed to insert menu item");
+    throw err;
+  }
 
   res.status(201).json(item);
 });
@@ -133,11 +140,17 @@ router.patch("/menu/:id", requireRole("admin", "restaurant_owner"), async (req: 
     }
   }
 
-  const [item] = await db
-    .update(menuItemsTable)
-    .set(parsed.data)
-    .where(eq(menuItemsTable.id, params.data.id))
-    .returning();
+  let item: typeof menuItemsTable.$inferSelect | undefined;
+  try {
+    [item] = await db
+      .update(menuItemsTable)
+      .set(parsed.data)
+      .where(eq(menuItemsTable.id, params.data.id))
+      .returning();
+  } catch (err) {
+    logger.error({ err, menuItemId: params.data.id, operation: "update-menu-item" }, "Failed to update menu item");
+    throw err;
+  }
 
   if (!item) {
     res.status(404).json({ error: "Menu item not found" });
@@ -166,7 +179,12 @@ router.delete("/menu/:id", requireRole("admin", "restaurant_owner"), async (req:
     }
   }
 
-  await db.delete(menuItemsTable).where(eq(menuItemsTable.id, params.data.id));
+  try {
+    await db.delete(menuItemsTable).where(eq(menuItemsTable.id, params.data.id));
+  } catch (err) {
+    logger.error({ err, menuItemId: params.data.id, operation: "delete-menu-item" }, "Failed to delete menu item");
+    throw err;
+  }
   res.sendStatus(204);
 });
 

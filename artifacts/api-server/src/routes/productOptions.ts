@@ -2,6 +2,7 @@ import { Router, type IRouter } from "express";
 import { db, productSizesTable, productSupplementsTable, restaurantsTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { requireRole, type AuthedRequest } from "../middlewares/auth";
+import { logger } from "../lib/logger";
 
 const router: IRouter = Router();
 
@@ -50,12 +51,18 @@ router.post("/restaurants/:restaurantId/sizes", requireRole("admin", "restaurant
     res.status(400).json({ error: "name and priceMultiplier are required" });
     return;
   }
-  const [row] = await db.insert(productSizesTable).values({
-    restaurantId,
-    name: name.trim(),
-    priceMultiplier,
-    sortOrder: typeof sortOrder === "number" ? sortOrder : 0,
-  }).returning();
+  let row: typeof productSizesTable.$inferSelect;
+  try {
+    [row] = await db.insert(productSizesTable).values({
+      restaurantId,
+      name: name.trim(),
+      priceMultiplier,
+      sortOrder: typeof sortOrder === "number" ? sortOrder : 0,
+    }).returning();
+  } catch (err) {
+    logger.error({ err, restaurantId, operation: "insert-size" }, "Failed to insert product size");
+    throw err;
+  }
   res.status(201).json(row);
 });
 
@@ -81,7 +88,13 @@ router.patch("/sizes/:id", requireRole("admin", "restaurant_owner"), async (req:
   if (typeof priceMultiplier === "number") updates.priceMultiplier = priceMultiplier;
   if (typeof sortOrder === "number") updates.sortOrder = sortOrder;
 
-  const [row] = await db.update(productSizesTable).set(updates).where(eq(productSizesTable.id, id)).returning();
+  let row: typeof productSizesTable.$inferSelect;
+  try {
+    [row] = await db.update(productSizesTable).set(updates).where(eq(productSizesTable.id, id)).returning();
+  } catch (err) {
+    logger.error({ err, sizeId: id, operation: "update-size" }, "Failed to update product size");
+    throw err;
+  }
   res.json(row);
 });
 
@@ -101,7 +114,12 @@ router.delete("/sizes/:id", requireRole("admin", "restaurant_owner"), async (req
     res.status(403).json({ error: err });
     return;
   }
-  await db.delete(productSizesTable).where(eq(productSizesTable.id, id));
+  try {
+    await db.delete(productSizesTable).where(eq(productSizesTable.id, id));
+  } catch (err) {
+    logger.error({ err, sizeId: id, operation: "delete-size" }, "Failed to delete product size");
+    throw err;
+  }
   res.sendStatus(204);
 });
 
@@ -133,12 +151,18 @@ router.post("/restaurants/:restaurantId/supplements", requireRole("admin", "rest
     res.status(400).json({ error: "name and price are required" });
     return;
   }
-  const [row] = await db.insert(productSupplementsTable).values({
-    restaurantId,
-    name: name.trim(),
-    price,
-    sortOrder: typeof sortOrder === "number" ? sortOrder : 0,
-  }).returning();
+  let row: typeof productSupplementsTable.$inferSelect;
+  try {
+    [row] = await db.insert(productSupplementsTable).values({
+      restaurantId,
+      name: name.trim(),
+      price,
+      sortOrder: typeof sortOrder === "number" ? sortOrder : 0,
+    }).returning();
+  } catch (err) {
+    logger.error({ err, restaurantId, operation: "insert-supplement" }, "Failed to insert product supplement");
+    throw err;
+  }
   res.status(201).json(row);
 });
 
@@ -164,7 +188,13 @@ router.patch("/supplements/:id", requireRole("admin", "restaurant_owner"), async
   if (typeof price === "number") updates.price = price;
   if (typeof sortOrder === "number") updates.sortOrder = sortOrder;
 
-  const [row] = await db.update(productSupplementsTable).set(updates).where(eq(productSupplementsTable.id, id)).returning();
+  let row: typeof productSupplementsTable.$inferSelect;
+  try {
+    [row] = await db.update(productSupplementsTable).set(updates).where(eq(productSupplementsTable.id, id)).returning();
+  } catch (err) {
+    logger.error({ err, supplementId: id, operation: "update-supplement" }, "Failed to update product supplement");
+    throw err;
+  }
   res.json(row);
 });
 
@@ -184,7 +214,12 @@ router.delete("/supplements/:id", requireRole("admin", "restaurant_owner"), asyn
     res.status(403).json({ error: err });
     return;
   }
-  await db.delete(productSupplementsTable).where(eq(productSupplementsTable.id, id));
+  try {
+    await db.delete(productSupplementsTable).where(eq(productSupplementsTable.id, id));
+  } catch (err) {
+    logger.error({ err, supplementId: id, operation: "delete-supplement" }, "Failed to delete product supplement");
+    throw err;
+  }
   res.sendStatus(204);
 });
 

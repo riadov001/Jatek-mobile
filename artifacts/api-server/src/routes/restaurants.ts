@@ -11,6 +11,7 @@ import {
   ListRestaurantsQueryParams,
 } from "@workspace/api-zod";
 import { requireRole, type AuthedRequest } from "../middlewares/auth";
+import { logger } from "../lib/logger";
 
 const router: IRouter = Router();
 
@@ -109,13 +110,19 @@ router.post("/restaurants", requireRole("admin"), async (req: AuthedRequest, res
   const adminOwnerId = req.userRole === "admin" && typeof req.body?.ownerId === "number" ? req.body.ownerId : null;
   const ownerId = adminOwnerId ?? req.userId;
 
-  const [restaurant] = await db.insert(restaurantsTable).values({
-    ...parsed.data,
-    ownerId,
-    isVerified: false,
-    isOpen: true,
-    reviewCount: 0,
-  }).returning();
+  let restaurant: typeof restaurantsTable.$inferSelect;
+  try {
+    [restaurant] = await db.insert(restaurantsTable).values({
+      ...parsed.data,
+      ownerId,
+      isVerified: false,
+      isOpen: true,
+      reviewCount: 0,
+    }).returning();
+  } catch (err) {
+    logger.error({ err, ownerId, operation: "insert-restaurant" }, "Failed to insert restaurant");
+    throw err;
+  }
 
   res.status(201).json(restaurant);
 });
@@ -166,11 +173,17 @@ router.patch("/restaurants/:id", requireRole("admin", "restaurant_owner"), async
     return;
   }
 
-  const [restaurant] = await db
-    .update(restaurantsTable)
-    .set(parsed.data)
-    .where(eq(restaurantsTable.id, params.data.id))
-    .returning();
+  let restaurant: typeof restaurantsTable.$inferSelect | undefined;
+  try {
+    [restaurant] = await db
+      .update(restaurantsTable)
+      .set(parsed.data)
+      .where(eq(restaurantsTable.id, params.data.id))
+      .returning();
+  } catch (err) {
+    logger.error({ err, restaurantId: params.data.id, operation: "update-restaurant" }, "Failed to update restaurant");
+    throw err;
+  }
 
   if (!restaurant) {
     res.status(404).json({ error: "Restaurant not found" });
