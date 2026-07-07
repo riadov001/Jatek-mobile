@@ -275,11 +275,19 @@ router.post("/orders", requireAuth, async (req: AuthedRequest, res): Promise<voi
 
   const orderWithItems = await getOrderWithItems(order.id);
 
-  // Push real-time event to restaurant
-  publish(`restaurant:${restaurantId}`, "order_new", orderWithItems);
+  // Push real-time event to restaurant (fire-and-forget — never block the response)
+  try {
+    publish(`restaurant:${restaurantId}`, "order_new", orderWithItems);
+  } catch (err) {
+    logger.error({ err, orderId: order.id, channel: `restaurant:${restaurantId}`, event: "order_new" }, "SSE publish failed on order create");
+  }
 
-  // Push notification to customer
-  await pushNotification(userId, "order_status", "Commande reçue !", `Votre commande chez ${restaurant.name} a bien été reçue.`, { orderId: order.id, status: "pending" });
+  // Push notification to customer (fire-and-forget — log failures, never block)
+  try {
+    await pushNotification(userId, "order_status", "Commande reçue !", `Votre commande chez ${restaurant.name} a bien été reçue.`, { orderId: order.id, status: "pending" });
+  } catch (err) {
+    logger.error({ err, userId, orderId: order.id, event: "order_status" }, "Push notification failed on order create");
+  }
 
   res.status(201).json(orderWithItems);
 });
@@ -396,20 +404,26 @@ router.patch("/orders/:id/status", requireAuth, async (req: AuthedRequest, res):
 
   const orderWithItems = await getOrderWithItems(order.id);
 
-  // Push real-time events
-  publish(`order:${order.id}`, "order_status", { orderId: order.id, status: order.status, order: orderWithItems });
-  publish(`restaurant:${order.restaurantId}`, "order_status", { orderId: order.id, status: order.status });
-  // Admin tracking dashboard sees every status change for live ops visibility.
-  publish("admin_tracking", "order_status", { orderId: order.id, status: order.status, driverId: order.driverId });
+  // Push real-time events (fire-and-forget — log failures, never block the response)
+  try { publish(`order:${order.id}`, "order_status", { orderId: order.id, status: order.status, order: orderWithItems }); }
+  catch (err) { logger.error({ err, orderId: order.id, channel: `order:${order.id}`, event: "order_status" }, "SSE publish failed on status update"); }
+
+  try { publish(`restaurant:${order.restaurantId}`, "order_status", { orderId: order.id, status: order.status }); }
+  catch (err) { logger.error({ err, orderId: order.id, channel: `restaurant:${order.restaurantId}`, event: "order_status" }, "SSE publish failed on status update"); }
+
+  try { publish("admin_tracking", "order_status", { orderId: order.id, status: order.status, driverId: order.driverId }); }
+  catch (err) { logger.error({ err, orderId: order.id, channel: "admin_tracking", event: "order_status" }, "SSE publish failed on status update"); }
 
   // When order is ready, notify available drivers
   if (parsed.data.status === "ready") {
-    publish("available_orders", "order_ready", { orderId: order.id, restaurantName: order.restaurantName, deliveryAddress: order.deliveryAddress, total: order.total });
+    try { publish("available_orders", "order_ready", { orderId: order.id, restaurantName: order.restaurantName, deliveryAddress: order.deliveryAddress, total: order.total }); }
+    catch (err) { logger.error({ err, orderId: order.id, channel: "available_orders", event: "order_ready" }, "SSE publish failed on order ready"); }
   }
 
   // When order is assigned to a driver, push to that driver's channel
   if (parsed.data.driverId) {
-    publish(`driver_orders:${parsed.data.driverId}`, "order_assigned", { orderId: order.id, order: orderWithItems });
+    try { publish(`driver_orders:${parsed.data.driverId}`, "order_assigned", { orderId: order.id, order: orderWithItems }); }
+    catch (err) { logger.error({ err, orderId: order.id, channel: `driver_orders:${parsed.data.driverId}`, event: "order_assigned" }, "SSE publish failed on driver assignment"); }
   }
 
   // When the driver hits the road, attach the order to their live tracking
@@ -541,10 +555,15 @@ router.post("/orders/:id/accept-delivery", requireAuth, async (req: AuthedReques
 
   const orderWithItems = await getOrderWithItems(order.id);
 
-  // Notify customer + restaurant + admin tracking dashboard.
-  publish(`order:${orderId}`, "order_status", { orderId, status: "picked_up", driverName: driver.name, order: orderWithItems });
-  publish(`restaurant:${order.restaurantId}`, "order_status", { orderId, status: "picked_up", driverName: driver.name });
-  publish("admin_tracking", "order_status", { orderId, status: "picked_up", driverId, driverName: driver.name });
+  // Notify customer + restaurant + admin tracking dashboard (fire-and-forget)
+  try { publish(`order:${orderId}`, "order_status", { orderId, status: "picked_up", driverName: driver.name, order: orderWithItems }); }
+  catch (err) { logger.error({ err, orderId, channel: `order:${orderId}`, event: "order_status" }, "SSE publish failed on accept-delivery"); }
+
+  try { publish(`restaurant:${order.restaurantId}`, "order_status", { orderId, status: "picked_up", driverName: driver.name }); }
+  catch (err) { logger.error({ err, orderId, channel: `restaurant:${order.restaurantId}`, event: "order_status" }, "SSE publish failed on accept-delivery"); }
+
+  try { publish("admin_tracking", "order_status", { orderId, status: "picked_up", driverId, driverName: driver.name }); }
+  catch (err) { logger.error({ err, orderId, channel: "admin_tracking", event: "order_status" }, "SSE publish failed on accept-delivery"); }
 
   // Start tracking the order in the in-memory live state so subsequent driver
   // location pings get fanned out on the order:{id} channel.
@@ -635,38 +654,55 @@ router.post("/orders/:id/confirm-delivery", requireAuth, async (req: AuthedReque
       note: `Livraison #${order.reference ?? order.id} — ${order.restaurantName}`,
     });
 
-    // 3. Notify the driver
-    await pushNotification(
-      driver.userId,
-      "earnings",
-      "Livraison confirmée ! 💰",
-      `+${driverEarning.toFixed(0)} MAD ajoutés à vos revenus. Vous êtes de nouveau disponible.`,
-      { orderId: order.id, amount: driverEarning },
-    );
+    // 3. Notify the driver (fire-and-forget — log failures, never block)
+    try {
+      await pushNotification(
+        driver.userId,
+        "earnings",
+        "Livraison confirmée ! 💰",
+        `+${driverEarning.toFixed(0)} MAD ajoutés à vos revenus. Vous êtes de nouveau disponible.`,
+        { orderId: order.id, amount: driverEarning },
+      );
+    } catch (err) {
+      logger.error({ err, driverUserId: driver.userId, orderId: order.id, event: "earnings" }, "Push notification failed for driver on confirm-delivery");
+    }
 
     // 4. Driver-specific SSE so the app updates earnings strip in real-time
-    publish(`driver:${driver.id}`, "delivery_completed", {
-      orderId: order.id,
-      earning: driverEarning,
-      totalEarnings: (driver.totalEarnings ?? 0) + driverEarning,
-      totalDeliveries: driver.totalDeliveries + 1,
-    });
+    try {
+      publish(`driver:${driver.id}`, "delivery_completed", {
+        orderId: order.id,
+        earning: driverEarning,
+        totalEarnings: (driver.totalEarnings ?? 0) + driverEarning,
+        totalDeliveries: driver.totalDeliveries + 1,
+      });
+    } catch (err) {
+      logger.error({ err, orderId: order.id, channel: `driver:${driver.id}`, event: "delivery_completed" }, "SSE publish failed on confirm-delivery");
+    }
   }
 
-  // ── Notify customer ────────────────────────────────────────────────────
-  await pushNotification(
-    order.userId,
-    "order_status",
-    "Commande livrée ! 🎉",
-    `Votre commande chez ${order.restaurantName} vient d'être remise. Bon appétit !`,
-    { orderId: order.id, status: "delivered" },
-  );
+  // ── Notify customer (fire-and-forget — log failures, never block) ──────
+  try {
+    await pushNotification(
+      order.userId,
+      "order_status",
+      "Commande livrée ! 🎉",
+      `Votre commande chez ${order.restaurantName} vient d'être remise. Bon appétit !`,
+      { orderId: order.id, status: "delivered" },
+    );
+  } catch (err) {
+    logger.error({ err, userId: order.userId, orderId: order.id, event: "order_status" }, "Push notification failed for customer on confirm-delivery");
+  }
 
-  // ── Broadcast SSE to all channels ─────────────────────────────────────
+  // ── Broadcast SSE to all channels (fire-and-forget) ───────────────────
   const orderWithItems = await getOrderWithItems(order.id);
-  publish(`order:${order.id}`, "order_status", { orderId: order.id, status: "delivered", order: orderWithItems });
-  publish(`restaurant:${order.restaurantId}`, "order_status", { orderId: order.id, status: "delivered" });
-  publish("admin_tracking", "order_status", { orderId: order.id, status: "delivered", driverId: order.driverId });
+  try { publish(`order:${order.id}`, "order_status", { orderId: order.id, status: "delivered", order: orderWithItems }); }
+  catch (err) { logger.error({ err, orderId: order.id, channel: `order:${order.id}`, event: "order_status" }, "SSE publish failed on confirm-delivery"); }
+
+  try { publish(`restaurant:${order.restaurantId}`, "order_status", { orderId: order.id, status: "delivered" }); }
+  catch (err) { logger.error({ err, orderId: order.id, channel: `restaurant:${order.restaurantId}`, event: "order_status" }, "SSE publish failed on confirm-delivery"); }
+
+  try { publish("admin_tracking", "order_status", { orderId: order.id, status: "delivered", driverId: order.driverId }); }
+  catch (err) { logger.error({ err, orderId: order.id, channel: "admin_tracking", event: "order_status" }, "SSE publish failed on confirm-delivery"); }
 
   // ── Stop live GPS tracking ─────────────────────────────────────────────
   if (order.driverId) tracking.detachOrder(order.driverId, order.id);
