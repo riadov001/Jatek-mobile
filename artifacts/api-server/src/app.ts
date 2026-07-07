@@ -133,6 +133,12 @@ app.use((req, res, next) => {
 app.use("/api", attachAuth);
 app.use("/api", router);
 
+// Any /api/* path that fell through all registered routes must return JSON —
+// never let the SPA catch-all below serve HTML to an API client.
+app.use("/api", (req: Request, res: Response) => {
+  res.status(404).json({ error: "Not found", path: req.path });
+});
+
 // ─── Production static file serving ──────────────────────────────────────────
 // In production the API server also serves the built web apps:
 //   /admin/* → backend-dashboard (built to artifacts/backend-dashboard/dist/public)
